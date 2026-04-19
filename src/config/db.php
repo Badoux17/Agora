@@ -1,10 +1,10 @@
 <?php
 // /config/db.php
 
-$host = 'localhost';
+$host = '127.0.0.1';
 $dbname = 'agora_db';
-$user = 'root';
-$pass = '';
+$user = 'user_agora';
+$pass = 'user_password';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";

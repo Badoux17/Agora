@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: agora_db_container
+    restart: always
+    environment:
+      MYSQL_DATABASE: agora_db
+      MYSQL_ROO_PASSWORD: root_password
+      MYSQL_USER: user_agora
+      MYSQL_PASSWORD: user_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./config/db.sql:/docker-entrypoint-initdb.d/init_db.sql

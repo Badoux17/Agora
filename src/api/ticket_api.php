@@ -1,7 +1,7 @@
-<!--Functions for ticket CRUD operations go here-->
-
 <?php
 // /api/ticket_api.php
+// Functions for ticket CRUD operations go here
+
 require_once __DIR__ . '/../config/db.php';
 
 function create_ticket($title, $content, $category, $priority) {
@@ -32,7 +32,7 @@ function get_tickets() {
     $user_id = $_SESSION['user_id'];
 
     try {
-        if ($role == 'tuteur') {
+        if ($role == 'tutor') {
             $sql = "SELECT t.*, u.login as author_name 
                     FROM tickets t 
                     JOIN users u ON t.author_id = u.id 
@@ -58,7 +58,7 @@ function get_ticket_by_id($ticket_id) {
         $stmt->execute([':ticket_id' => $ticket_id]);
         $ticket = $stmt->fetch();
 
-        if ($ticket && $_SESSION['user_role'] === 'étudiant' && $ticket['author_id'] != $_SESSION['user_id']) {
+        if ($ticket && $_SESSION['user_role'] === 'student' && $ticket['author_id'] != $_SESSION['user_id']) {
             return null;
         }
         return $ticket;
@@ -69,7 +69,7 @@ function get_ticket_by_id($ticket_id) {
 
 function update_ticket($id, $status, $assign_to = null) {
     global $pdo;
-    if ($_SESSION['user_role'] !== 'tuteur') return false;
+    if ($_SESSION['user_role'] !== 'tutor') return false;
 
     try {
         $sql = "UPDATE tickets SET status = :status, assign_to = :assign WHERE id = :id";

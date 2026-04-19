@@ -1,14 +1,19 @@
-CREATE DATABASE IF NOT EXISTS agora_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE agora_db;
+-- CREATE DATABASE IF NOT EXISTS agora_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE agora_db;
+
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS ticket_labels, labels, comments, tickets, users;
+SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     login VARCHAR(50) NOT NULL UNIQUE,
     pass_hash VARCHAR(255) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
-    role ENUM('étudiant', 'tuteur') NOT NULL DEFAULT 'étudiant',
+    role ENUM('student', 'tutor') NOT NULL DEFAULT 'student',
 
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    is_active TINYINT(1) DEFAULT 1,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE tickets (

@@ -1,6 +1,5 @@
-<!--Login logic, session validation, password hashing go here-->
-
 <?php
+// Login logic, session validation, password hashing go here
 // /api/auth_api.php
 
 require_once __DIR__ . "/../config/db.php";
@@ -9,7 +8,7 @@ if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-function register_user($login, $email, $password, $role = "étudiant") {
+function register_user($login, $email, $password, $role = "student") {
     global $pdo;
 
     $hash = password_hash($password, PASSWORD_DEFAULT);
@@ -34,22 +33,46 @@ function login_user($login, $password) {
     global $pdo;
 
     try {
-        $stmt = $pdo->prepare("SELECT id, login, pass_hash, role FROM users WHERE login = :login");
+        $stmt = $pdo->prepare("SELECT id, login, pass_hash, role FROM users WHERE login = :login AND is_active = 1");
         $stmt->execute([':login' => $login]);
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['pass_hash'])) {
+            session_regenerate_id(true);
+
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_login'] = $user['login'];
             $_SESSION['user_role'] = $user['role'];
-
-            session_regenerate_id(true);
             return true;
         }
     } catch (PDOException $e) {
         error_log("Login failed: " . $e->getMessage());
     }
     return false;
+}
+
+function deactivate_user($user_id) {
+    global $pdo;
+    if (!isset($_SESSION['user_id'])) {return false;}
+
+    $current_user_id = $_SESSION['user_id'];
+    $current_user_role = $_SESSION['user_role'];
+
+    if ($current_user_id != $user_id && $current_user_role != "tutor") {
+        error_log("Unauthorized deactivation attempt $current_user_id");
+        return false;
+    }
+
+    try {
+        $stmt = $pdo->prepare("UPDATE users SET is_active = 0 WHERE id = :id");
+        $status = $stmt->execute([':id' => $user_id]);
+        if ($status && $current_user_id == $user_id) logout_user();
+        return $status;
+    } catch (PDOException $e) {
+        error_log("Deactivation failed: " . $e->getMessage());
+        return false;
+    }
+
 }
 
 function is_logged_in() {

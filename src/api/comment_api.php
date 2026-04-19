@@ -1,5 +1,3 @@
-<!--Сюда функции для работы с комментариями-->
-
 <?php
 // /api/comment_api.php
 require_once __DIR__ . '/../config/db.php';
@@ -22,7 +20,7 @@ function add_comment($ticket_id, $content) {
     }
 }
 
-function get_commnets_by_ticket_id($ticket_id) {
+function get_comments_by_ticket_id($ticket_id) {
     global $pdo;
 
     try {

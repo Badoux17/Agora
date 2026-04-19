@@ -1,0 +1,55 @@
+CREATE DATABASE IF NOT EXISTS agora_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE agora_db;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(50) NOT NULL UNIQUE,
+    pass_hash VARCHAR(255) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    role ENUM('étudiant', 'tuteur') NOT NULL DEFAULT 'étudiant',
+
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+);
+
+CREATE TABLE tickets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    author_id INT NOT NULL,
+    assign_to INT,
+    title VARCHAR(150) NOT NULL,
+    content TEXT NOT NULL,
+
+    category ENUM('Cours', 'TD', 'TP') NOT NULL,
+    priority ENUM('Basse', 'Moyenne', 'Haute') NOT NULL,
+    status ENUM('Ouvert', 'En cours', 'Résolu') NOT NULL DEFAULT 'Ouvert',
+
+    visibility TINYINT(1) DEFAULT 1,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (assign_to) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE comments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ticket_id INT NOT NULL,
+    author_id INT NOT NULL,
+    content TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (ticket_id) REFERENCES tickets(id) ON DELETE CASCADE,
+    FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE labels (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    color VARCHAR(7) DEFAULT '#6c757d'
+);
+
+CREATE TABLE ticket_labels (
+    ticket_id INT NOT NULL,
+    label_id INT NOT NULL,
+    PRIMARY KEY (ticket_id, label_id),
+    FOREIGN KEY (ticket_id) REFERENCES tickets(id) ON DELETE CASCADE,
+    FOREIGN KEY (label_id) REFERENCES labels(id) ON DELETE CASCADE
+);

@@ -9,8 +9,8 @@ if (is_logged_in()) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $login = isset($_POST['login']) ? $_POST['login'] : '';
-    $password = isset($_POST['password']) ? $_POST['password'] : '';
+    $login = $_POST['login'] ?? '';
+    $password = $_POST['password'] ?? '';
 
     if (login_user($login, $password)) {
         header("Location: dashboard.php");

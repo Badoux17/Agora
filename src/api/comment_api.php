@@ -2,7 +2,7 @@
 // /api/comment_api.php
 require_once __DIR__ . '/../config/db.php';
 
-function add_comment($ticket_id, $content) {
+function add_comment($ticket_id, $content) : bool {
     global $pdo;
 
     if (empty($content)) return false;
@@ -20,7 +20,7 @@ function add_comment($ticket_id, $content) {
     }
 }
 
-function get_comments_by_ticket_id($ticket_id) {
+function get_comments_by_ticket_id($ticket_id) : array {
     global $pdo;
 
     try {

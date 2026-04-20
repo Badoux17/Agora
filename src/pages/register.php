@@ -5,10 +5,10 @@ require_once __DIR__ . "/../api/auth_api.php";
 $message = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $login = isset($_POST['login']) ? $_POST['login'] : '';
-    $email = isset($_POST['email']) ? $_POST['email'] : '';
-    $password = isset($_POST['password']) ? $_POST['password'] : '';
-    $role = isset($_POST['role']) ? $_POST['role'] : '';
+    $login = $_POST['login'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $role = $_POST['role'] ?? '';
 
     if (!empty($login) && !empty($email) && !empty($password)) {
         if (register_user($login, $email, $password, $role)) {

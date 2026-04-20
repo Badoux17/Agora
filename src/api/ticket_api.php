@@ -4,7 +4,7 @@
 
 require_once __DIR__ . '/../config/db.php';
 
-function create_ticket($title, $content, $category, $priority) {
+function create_ticket($title, $content, $category, $priority) : bool {
     global $pdo;
 
     if (empty($title) || empty($content)) return false;
@@ -26,7 +26,7 @@ function create_ticket($title, $content, $category, $priority) {
     }
 }
 
-function get_tickets() {
+function get_tickets() : array {
     global $pdo;
     $role = $_SESSION['role'];
     $user_id = $_SESSION['user_id'];
@@ -67,7 +67,7 @@ function get_ticket_by_id($ticket_id) {
     }
 }
 
-function update_ticket($id, $status, $assign_to = null) {
+function update_ticket($id, $status, $assign_to = null) : bool {
     global $pdo;
     if ($_SESSION['user_role'] !== 'tutor') return false;
 
@@ -84,7 +84,7 @@ function update_ticket($id, $status, $assign_to = null) {
     }
 }
 
-function update_ticket_content($id, $new_title, $new_content) {
+function update_ticket_content($id, $new_title, $new_content) : bool {
     global $pdo;
 
     try {

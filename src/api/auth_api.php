@@ -8,7 +8,7 @@ if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-function register_user($login, $email, $password, $role = "student") {
+function register_user($login, $email, $password, $role = "student") : bool {
     global $pdo;
 
     $hash = password_hash($password, PASSWORD_DEFAULT);
@@ -29,7 +29,7 @@ function register_user($login, $email, $password, $role = "student") {
     }
 }
 
-function login_user($login, $password) {
+function login_user($login, $password) : bool {
     global $pdo;
 
     try {
@@ -51,7 +51,7 @@ function login_user($login, $password) {
     return false;
 }
 
-function deactivate_user($user_id) {
+function deactivate_user($user_id) : bool {
     global $pdo;
     if (!isset($_SESSION['user_id'])) {return false;}
 
@@ -75,25 +75,25 @@ function deactivate_user($user_id) {
 
 }
 
-function is_logged_in() {
+function is_logged_in() : bool {
     return isset($_SESSION['user_id']);
 }
 
-function require_auth() {
+function require_auth() : void{
     if (!is_logged_in()) {
         header("Location: ../pages/login.php");
         exit();
     }
 }
 
-function require_role($role) {
+function require_role($role) : void {
     require_auth();
     if ($_SESSION['user_role'] !== $role) {
         die("You are not authorized to access this page.");
     }
 }
 
-function logout_user() {
+function logout_user() :void {
     $_SESSION = [];
     session_destroy();
     header("Location: ../pages/login.php");

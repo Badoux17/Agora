@@ -1,0 +1,217 @@
+/* Réinitialisation des marges par défaut */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff; /* Le fond de la page devient blanc */
+}
+
+/* Le conteneur principal prend désormais tout l'écran */
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+    display: flex;           /* NOUVEAU */
+    flex-direction: column;  /* NOUVEAU */
+}
+
+/* Barre de navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid #eee;
+    background-color: #3b6e15; /* S'assure que la barre du haut reste blanche */
+}
+
+/* Style du Logo */
+.logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #333;
+}
+
+/* Le menu ovale central */
+.nav-oval {
+    border: 2px solid #333;
+    padding: 20px 100px;
+    border-radius:50px;
+    display: flex;
+    flex-grow: 0.5;
+    justify-content: space-evenly
+}
+
+.nav-oval a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 17px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+/* Style pour la page courante (active) */
+.nav-oval a.active {
+    color: #ffffff; /* La couleur de mise en évidence */
+    border-bottom: 2px solid #ffffff; /* Un petit trait en dessous */
+    padding-bottom: 2px; /* Espace un peu le trait du texte */
+}
+
+.nav-oval a:hover {
+    color: #ffffff;
+}
+
+/* Le bouton utilisateur rond */
+.user-link {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.user-link.active{
+    background-color: #f0f0f0;
+    transform: scale(1.05); /* Petit effet de zoom au survol */
+}
+
+.user-link:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.05); /* Petit effet de zoom au survol */
+}
+
+.user-icon {
+    font-size: 1.2rem;
+}
+
+/* Zone de contenu */
+.content-area {
+    padding: 40px;
+    display: flex;           /* NOUVEAU */
+    flex-direction: column;  /* NOUVEAU */
+    flex-grow: 1;            /* NOUVEAU : Prend tout l'espace vertical disponible */
+}
+
+h1 {
+    color: #3b6e15;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   STYLE SPECIFIQUE A LA PAGE TICKET
+   ========================================= */
+
+/* Bouton Filtre */
+.filter-section {
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    border: 2px solid #333;
+    background-color: transparent;
+    padding: 5px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Conteneur principal qui sépare en deux colonnes */
+.ticket-layout {
+    display: flex;
+    gap: 40px;
+    flex-grow: 1;            /* NOUVEAU : Pousse les cadres jusqu'en bas */
+    align-items: stretch;    /* MODIFIÉ : Avant c'était 'flex-start', 'stretch' force l'étirement */
+}
+
+/* =========================================
+   BLOC DE GAUCHE : LISTE DES TICKETS
+   ========================================= */
+.ticket-list-box {
+    flex: 1; /* Prend environ 1/3 de la place */
+    border: 2px solid #333;
+    padding: 20px;
+    min-height: 400px; /* Force une hauteur minimum */
+}
+
+.ticket-list {
+    list-style: none; /* Enlève les puces de la liste */
+    padding: 0;
+}
+
+.ticket-list li {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333; /* Fait les traits horizontaux de ton dessin */
+    padding-bottom: 5px;
+}
+
+.ticket-list a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* =========================================
+   BLOC DE DROITE : DÉTAIL DU TICKET
+   ========================================= */
+.ticket-detail-box {
+    flex: 2; /* Prend environ 2/3 de la place (plus large que la liste) */
+    border: 2px solid #333;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espace entre les cases à l'intérieur */
+    position: relative;
+    min-height: 400px;
+}
+
+/* Le petit mot "ticket" en haut du rectangle */
+.ticket-label {
+    position: absolute;
+    top: -12px;
+    background: white;
+    padding: 0 10px;
+    font-style: italic;
+}
+
+/* Ligne Titre + Etat */
+.ticket-title-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.ticket-title {
+    flex-grow: 1;
+    border: 2px solid #333;
+    padding: 10px;
+    min-height: 45px;
+}
+
+.ticket-status {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #333;
+    border-radius: 50%; /* Fait le rond "état" */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+/* Cases Message et Réponse */
+.ticket-message,
+.ticket-response {
+    border: 2px solid #333;
+    padding: 15px;
+    min-height: 120px;
+    flex-grow: 1; /* Ajoute juste cette ligne ! */
+}

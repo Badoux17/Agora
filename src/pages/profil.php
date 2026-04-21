@@ -19,11 +19,11 @@ $page_en_cours = 'profil';
 
         <nav class="nav-oval">
             <a href="home.php"<?php if($page_en_cours == 'home') { echo 'class="active"'; } ?>>Home</a>
-            <a href="ticket.php"<?php if($page_en_cours == 'ticket') { echo 'class="active"'; } ?>>Liste</a>
+            <a href="ticket.php"<?php if($page_en_cours == 'ticket') { echo 'class="active"'; } ?>>Ticket</a>
             <a href="forum.php"<?php if($page_en_cours == 'forum') { echo 'class="active"'; } ?>>Forum</a>
         </nav>
 
-        <a href="profil.php"  class="user-link" <?php if($page_en_cours == 'profil') { echo 'class="active-profil"'; }?> title="Mon Profil">
+        <a href="profil.php"  class="user-link <?php if($page_en_cours == 'profil') { echo 'active'; } ?>" title="Mon Profil">
             <span class="user-icon">👤</span>
         </a>
     </header>

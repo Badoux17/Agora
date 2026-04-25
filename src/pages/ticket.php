@@ -3,9 +3,12 @@
 require_once __DIR__ . '/../api/auth_api.php';
 require_once __DIR__ . '/../api/ticket_api.php';
 require_once __DIR__ . '/../api/comment_api.php';
+require_once __DIR__ . '/../../lib/Parsedown.php';
 
 // 2. Vérifier que l'utilisateur est connecté
 require_auth();
+$parsedown = new Parsedown();
+$parsedown->setSafeMode(true);
 
 // On indique qu'on est sur la page ticket pour la barre de navigation
 $page_en_cours = 'ticket';
@@ -112,10 +115,17 @@ if ($active_ticket_id) {
                         $is_my_ticket = ($active_ticket['author_id'] == $user_id);
                         $msg_class = $is_my_ticket ? 'outgoing' : 'incoming';
                         ?>
-                        <div class="chat-message <?= $msg_class ?>">
+                        <div class="chat-message <?= $msg_class ?> description-message">
                             <?php if (!$is_my_ticket): ?><div class="chat-avatar green-avatar">T</div><?php endif; ?>
                             <div class="chat-bubble">
-                                <p><strong>Description :</strong><br><br><?= nl2br(htmlspecialchars($active_ticket['content'])) ?></p>
+                                <div class="ticket-description">
+                                    <h2 style="font-size: 1.2rem; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+                                        <?= htmlspecialchars($active_ticket['title']) ?>
+                                    </h2>
+                                    <div class="markdown-content">
+                                        <?= $parsedown->text($active_ticket['content']) ?>
+                                    </div>
+                                </div>
                                 <span class="msg-time"><?= date('H:i', strtotime($active_ticket['created_at'])) ?></span>
                             </div>
                             <?php if ($is_my_ticket): ?><div class="chat-avatar image-avatar"><i class="fa-solid fa-user"></i></div><?php endif; ?>

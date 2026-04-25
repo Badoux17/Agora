@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../../api/auth_api.php";
+require_once __DIR__ . "/../api/auth_api.php";
 
 if (is_logged_in()) {
     header("Location: ticket.php");
@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - Agora</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="Style/login.css">
 </head>
 <body>
 
@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <p class="error-msg">Identifiants invalides ou compte inactif.</p>
             <?php endif; ?>
 
-            <form method="post" action="../coontroller/login_action.php">
+            <form method="post" action="login_action.php">
                 <div class="input-group">
                     <label>Adresse email</label>
                     <input type="text" name="login" required>

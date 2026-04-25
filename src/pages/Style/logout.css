@@ -1,0 +1,23 @@
+.logout-content {
+    text-align: center;
+}
+
+.logout-content p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.logout-content strong {
+    color: #3a6919;
+}
+
+.logout-action {
+    display: flex;
+    justify-content: center;
+}
+
+.logout-action .btn-submit {
+    text-decoration: none;
+}

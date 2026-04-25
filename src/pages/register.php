@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../../api/auth_api.php";
+require_once __DIR__ . "/../api/auth_api.php";
 
 if (is_logged_in()) {
     header("Location: home.php");
@@ -12,7 +12,7 @@ if (is_logged_in()) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription - Agora</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="Style/login.css">
 </head>
 <body>
 

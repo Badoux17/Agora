@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../../api/auth_api.php";
+require_once __DIR__ . "/../api/auth_api.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $login = $_POST['login'] ?? '';

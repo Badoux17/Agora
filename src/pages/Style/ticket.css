@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Barre de navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid #eee;
+    background-color: #3b6e15;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #333;
+}
+
+.nav-oval {
+    border: 2px solid #333;
+    padding: 20px 100px;
+    border-radius: 50px;
+    display: flex;
+    flex-grow: 0.5;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-oval a {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.nav-oval a i {
+    font-size: 24px;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.nav-oval a:hover i,
+.nav-oval a.active i {
+    color: #ffffff;
+}
+
+.user-link {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.user-link i {
+    font-size: 20px;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.user-link.active,
+.user-link:hover {
+    background-color: #333;
+    transform: scale(1.05);
+}
+
+.user-link.active i,
+.user-link:hover i {
+    color: #ffffff;
+}
+
+/* --- Layout Principal --- */
+.content-area {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.ticket-layout {
+    display: flex;
+    gap: 40px;
+    flex-grow: 1;
+    align-items: stretch;
+}
+
+/* =========================================
+   BLOC GAUCHE : LISTE DES TICKETS
+   ========================================= */
+.ticket-list-panel {
+    flex: 1.2;
+    background-color: #383838;
+    border: 3px solid #3b6e15;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    font-size: 16px;
+    color: #fff;
+}
+
+.create-ticket-btn {
+    background-color: #3b6e15;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.create-ticket-btn:hover {
+    background-color: #3b821e;
+}
+
+.empty-state {
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+}
+
+.ticket-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket-card {
+    text-decoration: none;
+    color: #eee;
+    display: flex;
+    align-items: center;
+    background-color: #444;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ticket-card:hover, .ticket-card.active-card {
+    background-color: #505050;
+    border-color: #666;
+}
+
+.t-title { flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-sep { margin: 0 10px; color: #777; }
+.t-date { white-space: nowrap; }
+.t-author { width: 80px; }
+
+.t-badge {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    border: 1px solid;
+    margin-left: 10px;
+    text-align: center;
+    min-width: 80px;
+}
+
+.badge-attente { color: #8ab4f8; border-color: #3a5c88; background-color: rgba(138, 180, 248, 0.1); }
+.badge-resolu { color: #81c995; border-color: #3b6b47; background-color: rgba(129, 201, 149, 0.1); }
+
+/* =========================================
+   BLOC DROITE : CHAT
+   ========================================= */
+.ticket-chat-panel {
+    flex: 1.8;
+    background-color: #383838;
+    border: 3px solid #3b6e15;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #555;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.chat-header h3 {
+    font-size: 15px;
+    font-weight: normal;
+    color: #eee;
+}
+
+/* Modificateur quand aucun ticket n'est sélectionné */
+.empty-chat-header {
+    justify-content: center;
+    border: none;
+    margin-top: 50px;
+}
+
+.empty-chat-header h3 {
+    color: #aaa;
+}
+
+/* Zone des messages */
+.chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.chat-message {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    max-width: 80%;
+}
+
+.chat-message.outgoing {
+    align-self: flex-end;
+    flex-direction: row;
+}
+
+.chat-bubble {
+    padding: 15px;
+    border-radius: 8px;
+    position: relative;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.incoming .chat-bubble { background-color: #dcdcdc; }
+.outgoing .chat-bubble { background-color: #ffffff; }
+
+.msg-time {
+    display: block;
+    text-align: right;
+    font-size: 10px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.green-avatar { background-color: #3b821e; color: white; }
+.image-avatar { background-color: #1a2b4c; color: white; }
+
+/* =========================================
+   FORMULAIRE DE REPONSE
+   ========================================= */
+.chat-reply-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    border-top: 1px solid #555;
+    padding-top: 15px;
+}
+
+.chat-input {
+    flex-grow: 1;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    background: #444;
+    color: white;
+    outline: none;
+    font-family: inherit;
+}
+
+.chat-submit-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #3b6e15;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-submit-btn:hover {
+    background: #3b821e;
+}

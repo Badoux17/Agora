@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <form method="post" action="login_action.php">
                 <div class="input-group">
-                    <label>Adresse email</label>
+                    <label>Login</label>
                     <input type="text" name="login" required>
                 </div>
 

@@ -4,6 +4,16 @@
 
 require_once __DIR__ . "/../config/db.php";
 
+$timeout = 7200;
+session_set_cookie_params([
+    'lifetime' => $timeout,
+    'path' => '/',
+    'domain' => '',
+    'secure' => true,
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -43,6 +53,8 @@ function login_user($login, $password) : bool {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_login'] = $user['login'];
             $_SESSION['user_role'] = $user['role'];
+            $_SESSION['last_activity'] = time();
+            
             return true;
         }
     } catch (PDOException $e) {
@@ -84,6 +96,12 @@ function require_auth() : void{
         header("Location: ../pages/login.php");
         exit();
     }
+
+    if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 7200)) {
+        logout_user();
+    }
+
+    $_SESSION['last_activity'] = time();
 }
 
 function require_role($role) : void {

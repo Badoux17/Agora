@@ -28,7 +28,7 @@ function create_ticket($title, $content, $category, $priority) : bool {
 
 function get_tickets() : array {
     global $pdo;
-    $role = $_SESSION['role'];
+    $role = $_SESSION['user_role'];
     $user_id = $_SESSION['user_id'];
 
     try {

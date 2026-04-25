@@ -25,7 +25,7 @@ if (is_logged_in()) {
                 <p class="error-msg">Erreur lors de l'inscription. Vérifiez vos informations.</p>
             <?php endif; ?>
 
-            <form method="post" action="../controller/register_action.php">
+            <form method="post" action="register_action.php">
                 <div class="input-group">
                     <label>Identifiant (Login)</label>
                     <input type="text" name="login" required>

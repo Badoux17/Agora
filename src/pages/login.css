@@ -1,0 +1,163 @@
+/* --- Reset de base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Police moderne pour s'approcher de l'image */
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Empêche le scroll */
+}
+
+/* --- Layout Principal (Écran scindé) --- */
+.split-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* --- Panneau Gauche (Blanc) --- */
+.left-panel {
+    flex: 0 0 40%; /* Prend 40% de la largeur */
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Panneau Droit (Vert) --- */
+.right-panel {
+    flex: 1; /* Prend le reste de la place (60%) */
+    background-color: #3a6919;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Logo "Agora" --- */
+.brand-logo {
+    color: white;
+    font-size: 140px; /* Très grande taille */
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+/* --- Conteneur du formulaire --- */
+.form-wrapper {
+    width: 60%;
+    max-width: 350px;
+}
+
+.form-title {
+    color: #3a6919;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* --- Champs de saisie --- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: #3a6919;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f7f7f7;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Effet au clic sur l'input */
+.input-group input:focus {
+    box-shadow: 0 0 0 2px rgba(58, 105, 25, 0.2);
+}
+
+/* --- Bouton Valider --- */
+.submit-group {
+    display: flex;
+    justify-content: flex-end; /* Aligne le bouton à droite */
+    margin-top: 10px;
+}
+
+.btn-submit {
+    background-color: #3a6919;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espace entre "Valider" et la flèche */
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #2e5414; /* Vert un peu plus foncé au survol */
+}
+
+/* --- Message d'erreur et lien bas de page --- */
+.error-msg {
+    color: #d93025;
+    background-color: #fce8e6;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.register-link {
+    margin-top: 40px;
+    font-size: 13px;
+    text-align: center;
+    color: #666;
+}
+
+.register-link a {
+    color: #3a6919;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- Responsive (Pour les petits écrans / Mobiles) --- */
+@media (max-width: 768px) {
+    .split-container {
+        flex-direction: column-reverse; /* Met le logo en haut et le form en bas */
+    }
+
+    .left-panel, .right-panel {
+        flex: 1;
+        width: 100%;
+    }
+
+    .right-panel {
+        flex: 0 0 30%; /* Prend moins de place sur mobile */
+    }
+
+    .brand-logo {
+        font-size: 60px;
+    }
+}

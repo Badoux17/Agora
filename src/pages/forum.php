@@ -7,7 +7,8 @@ $page_en_cours = 'forum';
 <head>
     <meta charset="UTF-8">
     <title>Home</title>
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="Style/forum.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -18,13 +19,19 @@ $page_en_cours = 'forum';
         </div>
 
         <nav class="nav-oval">
-            <a href="home.php"<?php if($page_en_cours == 'home') { echo 'class="active"'; } ?>>Home</a>
-            <a href="ticket.php"<?php if($page_en_cours == 'ticket') { echo 'class="active"'; } ?>>Ticket</a>
-            <a href="forum.php"<?php if($page_en_cours == 'forum') { echo 'class="active"'; } ?>>Forum</a>
+            <a href="ticket.php" <?php if($page_en_cours == 'ticket') { echo 'class="active"'; } ?> title="Tickets">
+                <i class="fa-solid fa-ticket"></i>
+            </a>
+            <a href="forum.php" <?php if($page_en_cours == 'forum') { echo 'class="active"'; } ?> title="Forum">
+                <i class="fa-solid fa-comments"></i>
+            </a>
+            <a href="logout.php" <?php if($page_en_cours == 'logout') { echo 'class="active"'; } ?> title="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
         </nav>
 
-        <a href="profil.php" class="user-link" title="Mon Profil"<?php if($page_en_cours == 'profil') { echo 'class="active"'; } ?>>
-            <span class="user-icon">👤</span>
+        <a href="profil.php" class="user-link <?php if($page_en_cours == 'profil') { echo 'active-profile'; } ?>" title="Mon Profil">
+            <i class="fa-solid fa-user"></i>
         </a>
     </header>
 

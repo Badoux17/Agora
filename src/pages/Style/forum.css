@@ -28,6 +28,46 @@ body {
     background-color: #3b6e15; /* S'assure que la barre du haut reste blanche */
 }
 
+/* --- Style des icônes FontAwesome --- */
+
+/* Icônes du menu ovale */
+.nav-oval a i {
+    font-size: 24px; /* Règle la taille des icônes ici */
+    color: #333;     /* Couleur grise/noire de base */
+    transition: color 0.3s ease;
+}
+
+/* Couleur quand on survole ou quand la page est active */
+.nav-oval a:hover i,
+.nav-oval a.active i {
+    color: #ffffff; /* Bleu */
+}
+
+/* On enlève le trait de soulignement bleu qu'on avait mis avant pour le texte */
+.nav-oval a.active {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Rapprochement des icônes dans l'ovale */
+.nav-oval {
+    padding: 8px 30px;
+    gap: 40px;
+}
+
+/* Icône du bouton utilisateur */
+.user-link i {
+    font-size: 20px;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.user-link:hover i,
+.user-link.active i {
+    color: #3b6e15; /* L'icône devient bleue aussi ! */
+}
+
+
 /* Style du Logo */
 .logo {
     font-size: 2.5rem;

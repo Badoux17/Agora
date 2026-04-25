@@ -28,7 +28,7 @@ function create_ticket($title, $content, $category, $priority) : bool {
 
 function get_tickets() : array {
     global $pdo;
-    $role = $_SESSION['role'];
+    $role = $_SESSION['user_role'];
     $user_id = $_SESSION['user_id'];
 
     try {
@@ -38,6 +38,7 @@ function get_tickets() : array {
                     JOIN users u ON t.author_id = u.id 
                     ORDER BY t.created_at DESC";
             $stmt = $pdo->prepare($sql);
+            $stmt->execute();
         } else {
             $sql = "SELECT * FROM tickets WHERE author_id = :userId ORDER BY created_at DESC";
             $stmt = $pdo->prepare($sql);
@@ -109,5 +110,42 @@ function update_ticket_content($id, $new_title, $new_content) : bool {
     } catch (PDOException $e) {
         error_log("Content update failed: " . $e->getMessage());
         return false;
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'create_ticket') {
+
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $title    = trim($_POST['title'] ?? '');
+    $content  = trim($_POST['content'] ?? '');
+    $category = $_POST['category'] ?? 'Cours';
+    $priority = $_POST['priority'] ?? 'Moyenne';
+
+    // 1. Vérification des champs vides
+    if (empty($title) || empty($content)) {
+        $_SESSION['flash_error'] = "Le titre et la description sont obligatoires. Veuillez remplir tous les champs.";
+        header("Location: ../pages/create.php?error=1");
+        exit();
+    }
+
+    // 2. Vérification de la longueur du titre (exemple de sécurité supplémentaire)
+    if (strlen($title) > 255) {
+        $_SESSION['flash_error'] = "Le titre est trop long (maximum 255 caractères).";
+        header("Location: ../pages/create.php?error=1");
+        exit();
+    }
+
+    // 3. Tentative de création dans la base de données
+    if (create_ticket($title, $content, $category, $priority)) {
+        header("Location: ../pages/ticket.php?success=1");
+        exit();
+    } else {
+        // Si la fonction create_ticket() renvoie false (ex: problème SQL)
+        $_SESSION['flash_error'] = "Impossible de sauvegarder le ticket dans la base de données. Réessayez plus tard.";
+        header("Location: ../pages/create.php?error=1");
+        exit();
     }
 }

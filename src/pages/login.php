@@ -4,7 +4,7 @@ require_once __DIR__ . "/../api/auth_api.php";
 $error = "";
 
 if (is_logged_in()) {
-    header("Location: dashboard.php");
+    header("Location: ticket.php");
     exit();
 }
 
@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $password = $_POST['password'] ?? '';
 
     if (login_user($login, $password)) {
-        header("Location: dashboard.php");
+        header("Location: ticket.php");
         exit();
     } else {
         $error = "Identifiants invalides ou compte inactif.";

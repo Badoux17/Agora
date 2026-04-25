@@ -1,7 +1,7 @@
 <?php
 // /config/db.php
 
-$host = '127.0.0.1';
+$host = '172.31.20.113';
 $dbname = 'agora_db';
 $user = 'user_agora';
 $pass = 'user_password';

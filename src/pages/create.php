@@ -16,6 +16,8 @@ $page_en_cours = 'none';
     <title>Agora - Nouveau Ticket</title>
     <link rel="stylesheet" href="Style/create.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+    <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
 </head>
 <body class="dark-page">
 <?php if (isset($_GET['error'])): ?>
@@ -103,7 +105,7 @@ $page_en_cours = 'none';
 
                     <div class="form-group">
                         <label>Description</label>
-                        <textarea name="content" rows="8" required></textarea>
+                        <textarea name="content" id="markdown-editor"></textarea>
                     </div>
 
                     <div class="form-actions">
@@ -115,6 +117,37 @@ $page_en_cours = 'none';
             </div> </div>
     </main>
 </div>
+
+<script>
+    const easyMDE = new EasyMDE({
+        element: document.getElementById('markdown-editor'),
+        spellChecker: false,
+        autosave: {
+            enabled: true,
+            uniqueId: "ticket_creation",
+        },
+        placeholder: "Décrivez votre problème ici...",
+        renderingConfig: {
+            singleLineBreaks: false,
+            codeSyntaxHighlighting: true,
+        },
+        toolbar: [
+            "bold", "italic", "heading", "|",
+            "quote", "unordered-list", "ordered-list", "|",
+            "code", "link", "|",
+            "preview", "side-by-side", "fullscreen", "|",
+            "guide"
+        ],
+    });
+
+    document.querySelector('.create-form').addEventListener('submit', function(e) {
+        if (easyMDE.value().trim() === "") {
+            e.preventDefault();
+            alert("Veuillez remplir le champ « Description » du ticket.");
+            easyMDE.codemirror.focus();
+        }
+    });
+</script>
 
 </body>
 </html>

@@ -9,14 +9,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!empty($login) && !empty($email) && !empty($password)) {
         if (register_user($login, $email, $password, $role)) {
-            header("Location: ../views/login.php?register_success=1");
+            header("Location: login.php?register_success=1");
             exit();
         } else {
-            header("Location: ../views/register.php?error=1");
+            header("Location: register.php?error=1");
             exit();
         }
     } else {
-        header("Location: ../views/register.php?error=empty");
+        header("Location: register.php?error=empty");
         exit();
     }
 }

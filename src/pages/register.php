@@ -2,7 +2,7 @@
 require_once __DIR__ . "/../api/auth_api.php";
 
 if (is_logged_in()) {
-    header("Location: home.php");
+    header("Location: ticket.php");
     exit();
 }
 ?>

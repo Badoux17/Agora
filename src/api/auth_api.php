@@ -81,7 +81,7 @@ function is_logged_in() : bool {
 
 function require_auth() : void{
     if (!is_logged_in()) {
-        header("Location: ../pages/view/login.php");
+        header("Location: ../pages/login.php");
         exit();
     }
 }
@@ -96,6 +96,6 @@ function require_role($role) : void {
 function logout_user() :void {
     $_SESSION = [];
     session_destroy();
-    header("Location: ../pages/view/login.php");
-    exit();
+    //header("Location: ../pages/logout.php");
+    //exit();
 }

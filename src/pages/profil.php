@@ -126,23 +126,23 @@ $avgWaitTime = get_user_avg_response_time($userId);
 
                 <h2 class="profile-name"><?= htmlspecialchars($_SESSION['user_login'] ?? 'Ugo HONG') ?></h2>
 
-                <a href="logout.php" class="profile-logout">Déconnecter</a>
+                <a href="logout.php" class="profile-logout"><?= $lang['logout'] ?></a>
             </div>
 
             <div class="menu-card">
-                <p class="menu-title">Paramètres utilisateur</p>
+                <p class="menu-title"><?= $lang['user_settings'] ?></p>
                 <ul class="sidebar-menu">
                     <li class="menu-item active" data-target="panel-account">
-                        Mon compte
+                        <?= $lang['menu_account'] ?>
                     </li>
                     <li class="menu-item" data-target="panel-shortcuts">
-                        Raccourcis clavier
+                        <?= $lang['menu_shortcuts'] ?>
                     </li>
                     <li class="menu-item" data-target="panel-language">
-                        Langue
+                        <?= $lang['menu_language'] ?>
                     </li>
                     <li class="menu-item" data-target="panel-stats">
-                        Statistiques
+                        <?= $lang['menu_stats'] ?>
                     </li>
                 </ul>
             </div>
@@ -154,12 +154,12 @@ $avgWaitTime = get_user_avg_response_time($userId);
 
             <form class="settings-form" method="POST" action="">
                 <div class="form-group">
-                    <label>Nom d'affichage</label>
+                    <label><?= $lang['profile_display_name'] ?></label>
                     <input type="text" id="display_name" value="<?php echo htmlspecialchars($_SESSION['user_login']); ?>">
                 </div>
 
                 <div class="form-group">
-                    <label>Avatar</label>
+                    <label><?= $lang['profile_avatar'] ?></label>
                     <div class="avatar-grid">
                         <label class="avatar-item">
                             <input type="radio" name="selected_avatar" value="1" checked style="--couleur-dynamique: <?= htmlspecialchars($bannerColor) ?>;">
@@ -220,7 +220,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                 </div>
 
                 <div class="custom-color-picker">
-                    <label class="picker-label">Couleur de bannière</label>
+                    <label class="picker-label"><?= $lang['profile_banner_color'] ?></label>
 
                     <div class="picker-panel">
                         <div id="iro-picker"></div>
@@ -233,7 +233,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" style="background-color: <?= ($bannerColor) ?>;" class="btn-save">Enregistrer les modifications</button>
+                    <button type="submit" style="background-color: <?= ($bannerColor) ?>;" class="btn-save"><?= $lang['profile_save_btn'] ?></button>
                 </div>
 
             </form>
@@ -255,61 +255,61 @@ $avgWaitTime = get_user_avg_response_time($userId);
 
         <main id="panel-shortcuts" class="settings-main-panel">
             <div style="width: 100%;">
-                <h2 style="color: white; margin-top: 0; margin-bottom: 5px;">Raccourcis clavier Markdown</h2>
-                <p style="color: #b3b3b3; margin-bottom: 25px;">Utilisez ces raccourcis lors de la rédaction de vos tickets pour gagner du temps.</p>
+                <h2 style="color: white; margin-top: 0; margin-bottom: 5px;"><?= $lang['shortcuts_title'] ?></h2>
+                <p style="color: #b3b3b3; margin-bottom: 25px;"><?= $lang['shortcuts_desc'] ?></p>
 
                 <div class="table-responsive">
                     <table class="shortcuts-table">
                         <thead>
                         <tr>
-                            <th>Action</th>
+                            <th><?= $lang['action'] ?></th>
                             <th>Windows / Linux</th>
                             <th>macOS</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <td>Mettre en gras</td>
+                            <td><?= $lang['bold'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>B</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>B</kbd></td>
                         </tr>
                         <tr>
-                            <td>Mettre en italique</td>
+                            <td><?= $lang['italic'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>I</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>I</kbd></td>
                         </tr>
                         <tr>
-                            <td>Insérer un lien</td>
+                            <td><?= $lang['link'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>K</kbd></td>
                         </tr>
                         <tr>
-                            <td>Insérer une image</td>
+                            <td><?= $lang['image'] ?>/td>
                             <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd></td>
                         </tr>
                         <tr>
-                            <td>Citation (Blockquote)</td>
+                            <td><?= $lang['blockquote'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>'</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>'</kbd></td>
                         </tr>
                         <tr>
-                            <td>Bloc de code</td>
+                            <td><?= $lang['code_block'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
                         </tr>
                         <tr>
-                            <td>Liste à puces</td>
+                            <td><?= $lang['bullet_list'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>L</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>L</kbd></td>
                         </tr>
                         <tr>
-                            <td>Liste numérotée</td>
+                            <td><?= $lang['numbered_list'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td>
                         </tr>
                         <tr>
-                            <td>Activer/Désactiver l'aperçu</td>
+                            <td><?= $lang['toggle_preview'] ?></td>
                             <td><kbd>Ctrl</kbd> + <kbd>P</kbd></td>
                             <td><kbd>Cmd</kbd> + <kbd>P</kbd></td>
                         </tr>
@@ -335,7 +335,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                         </div>
                         <div class="lang-label-box">
                             <span class="flag">🇫🇷</span>
-                            <span><?= $lang['langF'] ?></span>
+                            <span><?= $lang['lang_french'] ?></span>
                         </div>
                     </label>
 
@@ -349,7 +349,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                         </div>
                         <div class="lang-label-box">
                             <span class="flag">🇬🇧</span>
-                            <span>Anglais</span>
+                            <span><?= $lang['lang_english'] ?></span>
                         </div>
                     </label>
 
@@ -363,7 +363,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                         </div>
                         <div class="lang-label-box">
                             <span class="flag">🇪🇸</span>
-                            <span>Espagnol</span>
+                            <span><?= $lang['lang_spanish'] ?></span>
                         </div>
                     </label>
 

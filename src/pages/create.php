@@ -2,9 +2,10 @@
 require_once __DIR__ . '/../api/auth_api.php';
 require_once __DIR__ . '/../api/ticket_api.php';
 require_once __DIR__ . '/../api/profil_api.php';
+require_once __DIR__ . '/../api/lang_api.php';
 
 require_auth();
-global $pdo;
+global $pdo,$lang;
 $user_id = $_SESSION['user_id'];
 
 if ($_SESSION['user_role'] === 'tutor') {
@@ -97,20 +98,20 @@ $tutors = get_tutors();
             <div class="form-container">
 
                 <div class="form-header">
-                    <h3><i class="fa-solid fa-pen-to-square"></i> Créer un nouveau ticket</h3>
+                    <h3><i class="fa-solid fa-pen-to-square"></i> <?= $lang['ticket_create_title'] ?></h3>
                 </div>
 
                 <form action="../api/ticket_api.php" method="POST" class="create-form">
                     <input type="hidden" name="action" value="create_ticket">
 
                     <div class="form-group">
-                        <label>Titre du ticket</label>
+                        <label><?= $lang['ticket_title_label'] ?></label>
                         <input type="text" name="title" required>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Catégorie</label>
+                            <label><?= $lang['ticket_category'] ?>$</label>
                             <select name="category">
                                 <option value="CM">CM</option>
                                 <option value="TD">TD</option>
@@ -118,26 +119,26 @@ $tutors = get_tutors();
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Priorité</label>
+                            <label><?= $lang['ticket_priority'] ?></label>
                             <select name="priority">
-                                <option value="Basse">Basse</option>
-                                <option value="Moyenne" selected>Moyenne</option>
-                                <option value="Haute">Haute</option>
+                                <option value="Basse"><?= $lang['prio_low'] ?></option>
+                                <option value="Moyenne" selected><?= $lang['prio_medium'] ?></option>
+                                <option value="Haute"><?= $lang['prio_high'] ?></option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Visibilité</label>
+                            <label><?= $lang['ticket_visibility'] ?>Visibilité</label>
                             <select name="visibility">
-                                <option value="1">Public (Visible par tous)</option>
-                                <option value="0">Privé (Seulement tuteurs)</option>
+                                <option value="1"><?= $lang['ticket_vis_public'] ?></option>
+                                <option value="0"><?= $lang['profile_avatar'] ?></option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Assigner à un tuteur (Optionnel)</label>
-                            <input type="text" id="tutor_search" list="tutors-list" placeholder="Tapez le nom d'un tuteur...">
+                            <label><?= $lang['ticket_assign_tutor'] ?></label>
+                            <input type="text" id="tutor_search" list="tutors-list" placeholder=<?= $lang['ticket_submit'] ?>>
                             <input type="hidden" name="assign_to" id="tutor_id">
 
                             <datalist id="tutors-list">
@@ -149,13 +150,13 @@ $tutors = get_tutors();
                     </div>
 
                     <div class="form-group">
-                        <label>Description</label>
+                        <label><?= $lang['ticket_description'] ?></label>
                         <textarea name="content" id="markdown-editor"></textarea>
                     </div>
 
                     <div class="form-actions">
-                        <a href="ticket.php" class="cancel-btn">Annuler</a>
-                        <button type="submit" class="submit-btn" style="background-color:  <?= htmlspecialchars($bannerColor) ?>;">Envoyer le ticket</button>
+                        <a href="ticket.php" class="cancel-btn"><?= $lang['ticket_cancel'] ?></a>
+                        <button type="submit" class="submit-btn" style="background-color:  <?= htmlspecialchars($bannerColor) ?>;"><?= $lang['ticket_submit'] ?></button>
                     </div>
                 </form>
 
@@ -172,7 +173,7 @@ $tutors = get_tutors();
             enabled: true,
             uniqueId: "ticket_creation",
         },
-        placeholder: "Décrivez votre problème ici...",
+        placeholder: "<?= $lang['ticket_desc_placeholder'] ?>",
         renderingConfig: {
             singleLineBreaks: false,
             codeSyntaxHighlighting: true,

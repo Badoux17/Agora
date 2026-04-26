@@ -1,16 +1,22 @@
 <?php
 require_once __DIR__ . '/../api/auth_api.php';
 require_once __DIR__ . '/../api/ticket_api.php';
+require_once __DIR__ . '/../api/profil_api.php';
 
 require_auth();
+global $pdo;
+$user_id = $_SESSION['user_id'];
 
 if ($_SESSION['user_role'] === 'tutor') {
     header("Location: ticket.php");
     exit();
 }
-
-$page_en_cours = 'none';
-
+$stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
+$stmt->execute([':id' => $user_id]);
+$userData = $stmt->fetch();
+$avatarId = (int)($userData['picture'] ?? 0);
+$page_en_cours = 'create';
+$bannerColor = $userData['color_banner'];
 $tutors = get_tutors();
 ?>
 
@@ -50,8 +56,23 @@ $tutors = get_tutors();
 <?php endif; ?>
 
 <div class="main-container">
-    <header class="navbar">
-        <div class="logo">AGORA</div>
+    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">
+        <div class="logo-container">
+            <div class="logo-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#383838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-20deg); width: 28px; height: 28px;">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                    <circle cx="8" cy="12" r="1.5" fill="#383838" stroke="none"></circle>
+                    <circle cx="12" cy="12" r="1.5" fill="#383838" stroke="none"></circle>
+                    <circle cx="16" cy="12" r="1.5" fill="#383838" stroke="none"></circle>
+                </svg>
+            </div>
+
+            <div class="logo-text">
+                <h1>AGORA</h1>
+                <p class="police_text">Ticket solution</p>
+            </div>
+
+        </div>
 
         <nav class="nav-oval">
             <a href="ticket.php" <?php if($page_en_cours == 'ticket') echo 'class="active"'; ?> title="Tickets">
@@ -66,7 +87,7 @@ $tutors = get_tutors();
         </nav>
 
         <a href="profil.php" class="user-link" title="Mon Profil">
-            <i class="fa-solid fa-user"></i>
+            <?= getAvatarSvg($avatarId) ?>
         </a>
     </header>
 
@@ -134,7 +155,7 @@ $tutors = get_tutors();
 
                     <div class="form-actions">
                         <a href="ticket.php" class="cancel-btn">Annuler</a>
-                        <button type="submit" class="submit-btn">Envoyer le ticket</button>
+                        <button type="submit" class="submit-btn" style="background-color:  <?= htmlspecialchars($bannerColor) ?>;">Envoyer le ticket</button>
                     </div>
                 </form>
 

@@ -6,6 +6,13 @@
     font-family: 'Poppins', sans-serif; /* Police moderne pour s'approcher de l'image */
 }
 
+@font-face {
+    font-family: 'Satoshi_light'; /* Le nom que tu choisis pour l'utiliser plus tard */
+    src: url('Satoshi-Light.otf') format('opentype');
+    font-weight: normal; /* Le poids par défaut */
+    font-style: normal;  /* Le style par défaut */
+}
+
 body, html {
     height: 100%;
     width: 100%;
@@ -44,6 +51,7 @@ body, html {
     font-size: 140px; /* Très grande taille */
     font-weight: 700;
     letter-spacing: -2px;
+    font-family: Satoshi_light;
 }
 
 /* --- Conteneur du formulaire --- */

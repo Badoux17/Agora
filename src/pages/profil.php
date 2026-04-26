@@ -58,7 +58,7 @@ $userId = $_SESSION['user_id'];
 $stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
 $stmt->execute([':id' => $userId]);
 $userData = $stmt->fetch();
-$newLogin = trim($_POST['display_name']);
+$newLogin = trim($_POST['display_name'] ?? '');
 $avatarId = (int)$userData['picture'];
 $bannerColor = $userData['color_banner'];
 $ticketCount = get_user_ticket_count($userId);
@@ -69,7 +69,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Home</title>
+    <title>Agora - Profil</title>
     <link rel="stylesheet" href="Style/profil.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
@@ -77,7 +77,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
 <body>
 
 <div class="main-container">
-    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">>
+    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">
 
         <div class="logo-container">
             <div class="logo-circle">
@@ -162,8 +162,8 @@ $avgWaitTime = get_user_avg_response_time($userId);
                     <label>Avatar</label>
                     <div class="avatar-grid">
                         <label class="avatar-item">
-                            <input type="radio" name="selected_avatar" value="1" checked>
-                            <div class="avatar-circle">
+                            <input type="radio" name="selected_avatar" value="1" checked style="--couleur-dynamique: <?= htmlspecialchars($bannerColor) ?>;">
+                            <div class="avatar-circle" >
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill-rule="evenodd" clip-rule="evenodd" baseProfile="basic"><path fill="#a8c82b" fill-rule="evenodd" d="M0.997,21.997v-6h2v-4h2  l1-1l-1-1v-4h2v-2h18v2h2v4l-1,1l1,1h2v4h2v6h-2v-2h-26v2H0.997z" clip-rule="evenodd"/><path fill="#f9c292" fill-rule="evenodd" d="M24.997,13.997v2h2v8h-2   v2h-4v2h-10v-2h-4v-2h-2v-8h2v-2l1-1h16L24.997,13.997z" clip-rule="evenodd"/><path fill="#e6e5e5" fill-rule="evenodd" d="M10.997,19.997v-2h-2v-2    h2v-3h4v3h2v-3h4v3h2v2h-2v2h-4v-2h-2v2H10.997z" clip-rule="evenodd"/><path fill="#706d67" fill-rule="evenodd" d="M12.996,15.999v1.999  h2.001v-1.999H12.996z" clip-rule="evenodd"/><path fill="#706d67" fill-rule="evenodd" d="M16.996,15.999v1.999   h2.001v-1.999H16.996z" clip-rule="evenodd"/><path fill="#706d67" fill-rule="evenodd" d="M12.996,23.999v1.999   h6.001v-1.999H12.996z" clip-rule="evenodd"/><path fill="#00953f" fill-rule="evenodd" d="M6.997,13.997v-2h-2v-2 h2v-2h18v2h2v2h-2v2H6.997z" clip-rule="evenodd"/></svg>
                             </div>
                         </label>
@@ -233,7 +233,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn-save">Enregistrer les modifications</button>
+                    <button type="submit" style="background-color: <?= ($bannerColor) ?>;" class="btn-save">Enregistrer les modifications</button>
                 </div>
 
             </form>
@@ -327,7 +327,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
 
                     <label class="lang-row">
                         <input type="radio" name="selected_language" value="fr" <?= $userLang === 'fr' ? 'checked' : '' ?>>
-                        <div class="lang-checkbox">
+                        <div class="lang-checkbox" style="--couleur-dynamique: <?= htmlspecialchars($bannerColor) ?>;">
                             <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <path d="M8 12l3 3 5-5"></path>
@@ -341,7 +341,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
 
                     <label class="lang-row">
                         <input type="radio" name="selected_language" value="en" <?= $userLang === 'en' ? 'checked' : '' ?>>
-                        <div class="lang-checkbox">
+                        <div class="lang-checkbox" style="--couleur-dynamique: <?= htmlspecialchars($bannerColor) ?>;">
                             <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <path d="M8 12l3 3 5-5"></path>
@@ -353,9 +353,9 @@ $avgWaitTime = get_user_avg_response_time($userId);
                         </div>
                     </label>
 
-                    <label class="lang-row">
-                        <input type="radio" name="selected_language" value="es" <?= $userLang === 'es' ? 'checked' : '' ?>>
-                        <div class="lang-checkbox">
+                    <label class="lang-row" >
+                        <input type="radio" name="selected_language" value="es"  <?= $userLang === 'es' ? 'checked' : '' ?>>
+                        <div class="lang-checkbox" style="--couleur-dynamique: <?= htmlspecialchars($bannerColor) ?>;" >
                             <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <path d="M8 12l3 3 5-5"></path>
@@ -370,7 +370,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                 </div>
 
                 <div class="form-actions" style="margin-top: 40px;">
-                    <button type="submit" id="display_name" class="btn-save"><?= $lang['save'] ?></button>
+                    <button type="submit" id="display_name" class="btn-save" style="background-color: <?= htmlspecialchars($bannerColor) ?>;" ><?= $lang['save'] ?></button>
                 </div>
             </form>
         </main>
@@ -420,15 +420,10 @@ $avgWaitTime = get_user_avg_response_time($userId);
     });
     document.addEventListener('DOMContentLoaded', () => {
 
-        // ==========================================
-        // 1. SÉLECTION DES ÉLÉMENTS DE GAUCHE (Formulaire)
-        // ==========================================
-        // Attention : Assure-toi que ton input texte a bien l'ID "display_name"
         const inputName = document.querySelector('input[type="text"]');
         const radioAvatars = document.querySelectorAll('input[name="selected_avatar"]');
-        const colorInput = document.getElementById('hidden_color_input'); // Ton input couleur caché
+        const colorInput = document.getElementById('hidden_color_input');
 
-        // (Pour le style du color picker personnalisé)
         const slMap = document.querySelector('.sl-map');
         const colorResult = document.querySelector('.color-result');
         const hexText = document.querySelector('.hex-value');
@@ -532,7 +527,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
         // Инициализация iro.js
         const colorPicker = new iro.ColorPicker("#iro-picker", {
             width: 250,
-            color: "<?= $bannerColor ?? '#3C6F06' ?>", // Берем начальный цвет из PHP
+            color: "<?= $bannerColor ?>", // Берем начальный цвет из PHP
             layout: [
                 {
                     component: iro.ui.Box, // Квадрат выбора насыщености

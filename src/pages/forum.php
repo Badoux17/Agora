@@ -84,7 +84,7 @@ if ($active_ticket_id) {
                         <label class="filter-label">Catégorie</label>
                         <select name="category" class="filter-select">
                             <option value="">Toutes</option>
-                            <option value="Cours" <?php echo $f_category == 'Cours' ? 'selected' : ''; ?>>Cours</option>
+                            <option value="CM" <?php echo $f_category == 'CM' ? 'selected' : ''; ?>>CM</option>
                             <option value="TD" <?php echo $f_category == 'TD' ? 'selected' : ''; ?>>TD</option>
                             <option value="TP" <?php echo $f_category == 'TP' ? 'selected' : ''; ?>>TP</option>
                         </select>

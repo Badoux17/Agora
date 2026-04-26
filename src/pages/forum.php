@@ -32,8 +32,9 @@ $comments = [];
 $stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
 $stmt->execute([':id' => $user_id]);
 $userData = $stmt->fetch();
-$newLogin = trim($_POST['display_name']);
+$newLogin = trim($_POST['display_name'] ?? '');
 $avatarId = (int)$userData['picture'];
+$bannerColor = $userData['color_banner'];
 
 if ($active_ticket_id) {
     $active_ticket = get_ticket_by_id($active_ticket_id);
@@ -52,7 +53,7 @@ if ($active_ticket_id) {
 <body>
 
 <div class="main-container">
-    <header class="navbar">
+    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">>
         <div class="logo-container">
             <div class="logo-circle">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#383838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-20deg); width: 28px; height: 28px;">

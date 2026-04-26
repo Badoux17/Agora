@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . "/../api/auth_api.php";
 require_once __DIR__ . "/../api/profil_api.php";
+require_once __DIR__ . "/../api/lang_api.php";
+require_once __DIR__ . "/../api/stat_api.php";
 
 require_auth();
 global $pdo;
@@ -26,14 +28,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['selected_avatar'])) {
     }
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['selected_language'])) {
+    $newLang = $_POST['selected_language'];
+    $userId = $_SESSION['user_id'];
+
+    $allowedLangs = ['fr', 'en', 'es'];
+
+    if (in_array($newLang, $allowedLangs)) {
+        try {
+            $sql = "UPDATE users SET language = :lang WHERE id = :id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                    ':lang' => $newLang,
+                    ':id' => $userId
+            ]);
+
+            $_SESSION['user_lang'] = $newLang;
+
+            header("Location: " . $_SERVER['PHP_SELF'] . "?success=1");
+            exit();
+        } catch (PDOException $e) {
+            error_log("Language update failed: " . $e->getMessage());
+        }
+    }
+}
+
+
 $userId = $_SESSION['user_id'];
 $stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
 $stmt->execute([':id' => $userId]);
 $userData = $stmt->fetch();
 $newLogin = trim($_POST['display_name']);
-
 $avatarId = (int)$userData['picture'];
 $bannerColor = $userData['color_banner'];
+$ticketCount = get_user_ticket_count($userId);
+$avgWaitTime = get_user_avg_response_time($userId);
 ?>
 
 <!DOCTYPE html>
@@ -101,21 +130,18 @@ $bannerColor = $userData['color_banner'];
 
             <div class="menu-card">
                 <p class="menu-title">Paramètres utilisateur</p>
-                <ul class="menu-list">
-                    <li class="menu-item active">
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Mon compte</a>
+                <ul class="sidebar-menu">
+                    <li class="menu-item active" data-target="panel-account">
+                        Mon compte
                     </li>
-                    <li class="menu-item">
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg> Notifications</a>
+                    <li class="menu-item" data-target="panel-shortcuts">
+                        Raccourcis clavier
                     </li>
-                    <li class="menu-item">
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M10 14h4"></path></svg> Raccourcis clavier</a>
+                    <li class="menu-item" data-target="panel-language">
+                        Langue
                     </li>
-                    <li class="menu-item">
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6M4 14 6 12M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg> Langue</a>
-                    </li>
-                    <li class="menu-item">
-                        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg> Statistiques</a>
+                    <li class="menu-item" data-target="panel-stats">
+                        Statistiques
                     </li>
                 </ul>
             </div>
@@ -123,12 +149,12 @@ $bannerColor = $userData['color_banner'];
         </aside>
 
 
-        <main class="settings-main-panel">
+        <main id="panel-account" class="settings-main-panel active">
 
             <form class="settings-form" method="POST" action="">
                 <div class="form-group">
                     <label>Nom d'affichage</label>
-                    <input type="text" value="Ugo HONG">
+                    <input type="text" id="display_name" value="Ugo HONG">
                 </div>
 
                 <div class="form-group">
@@ -238,6 +264,146 @@ $bannerColor = $userData['color_banner'];
 
         </main>
 
+        <main id="panel-shortcuts" class="settings-main-panel">
+            <div style="width: 100%;">
+                <h2 style="color: white; margin-top: 0; margin-bottom: 5px;">Raccourcis clavier Markdown</h2>
+                <p style="color: #b3b3b3; margin-bottom: 25px;">Utilisez ces raccourcis lors de la rédaction de vos tickets pour gagner du temps.</p>
+
+                <div class="table-responsive">
+                    <table class="shortcuts-table">
+                        <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Windows / Linux</th>
+                            <th>macOS</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Mettre en gras</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>B</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>B</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Mettre en italique</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>I</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>I</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Insérer un lien</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>K</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Insérer une image</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Citation (Blockquote)</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>'</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>'</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Bloc de code</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Liste à puces</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>L</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>L</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Liste numérotée</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td>
+                        </tr>
+                        <tr>
+                            <td>Activer/Désactiver l'aperçu</td>
+                            <td><kbd>Ctrl</kbd> + <kbd>P</kbd></td>
+                            <td><kbd>Cmd</kbd> + <kbd>P</kbd></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <main id="panel-language" class="settings-main-panel">
+            <form method="POST" action="" class="language-form">
+                <h2><?= $lang['select_language'] ?></h2>
+
+                <div class="language-options">
+
+                    <label class="lang-row">
+                        <input type="radio" name="selected_language" value="fr" <?= $userLang === 'fr' ? 'checked' : '' ?>>
+                        <div class="lang-checkbox">
+                            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l3 3 5-5"></path>
+                            </svg>
+                        </div>
+                        <div class="lang-label-box">
+                            <span class="flag">🇫🇷</span>
+                            <span><?= $lang['langF'] ?></span>
+                        </div>
+                    </label>
+
+                    <label class="lang-row">
+                        <input type="radio" name="selected_language" value="en" <?= $userLang === 'en' ? 'checked' : '' ?>>
+                        <div class="lang-checkbox">
+                            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l3 3 5-5"></path>
+                            </svg>
+                        </div>
+                        <div class="lang-label-box">
+                            <span class="flag">🇬🇧</span>
+                            <span>Anglais</span>
+                        </div>
+                    </label>
+
+                    <label class="lang-row">
+                        <input type="radio" name="selected_language" value="es" <?= $userLang === 'es' ? 'checked' : '' ?>>
+                        <div class="lang-checkbox">
+                            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l3 3 5-5"></path>
+                            </svg>
+                        </div>
+                        <div class="lang-label-box">
+                            <span class="flag">🇪🇸</span>
+                            <span>Espagnol</span>
+                        </div>
+                    </label>
+
+                </div>
+
+                <div class="form-actions" style="margin-top: 40px;">
+                    <button type="submit" id="display_name" class="btn-save"><?= $lang['save'] ?></button>
+                </div>
+            </form>
+        </main>
+
+        <main id="panel-stats" class="settings-main-panel">
+            <div class="stats-wrapper">
+                <h2 class="panel-heading"><?= $lang['my_stats'] ?? 'Mes statistiques' ?></h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label"><?= $lang['pending_tickets'] ?? 'Ticket en attente' ?></div>
+                        <div class="stat-value"><?= htmlspecialchars($ticketCount) ?></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label"><?= $lang['avg_wait_time'] ?? "Temps d'attente moyen" ?></div>
+                        <div class="stat-value"><?= htmlspecialchars($avgWaitTime) ?></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
     </div>
 </div>
 <script>
@@ -332,6 +498,40 @@ $bannerColor = $userData['color_banner'];
         if(checkedAvatar && liveAvatar) {
             liveAvatar.innerHTML = checkedAvatar.nextElementSibling.innerHTML;
         }
+        const menuItems = document.querySelectorAll('.menu-item');
+        const panels = document.querySelectorAll('.settings-main-panel');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+
+                const targetId = item.getAttribute('data-target');
+
+                menuItems.forEach(m => m.classList.remove('active'));
+                item.classList.add('active');
+
+                panels.forEach(p => p.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+
+            });
+        });
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const nameInput = document.getElementById('display_name');
+        const previewNames = document.querySelectorAll('.profile-name');
+
+        if (nameInput) {
+            nameInput.addEventListener('input', (event) => {
+
+                const newText = event.target.value.trim() !== '' ? event.target.value : '...';
+
+                previewNames.forEach(element => {
+                    element.textContent = newText;
+                });
+
+            });
+        }
+
     });
 </script>
 </body>

@@ -1,6 +1,3 @@
-/* =========================================
-   1. BASES ET STRUCTURE GLOBALE
-   ========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -15,13 +12,12 @@ body {
 .main-container {
     width: 100%;
     min-height: 100vh;
+    background-color: #ffffff;
     display: flex;
     flex-direction: column;
 }
 
-/* =========================================
-   2. BARRE DE NAVIGATION
-   ========================================= */
+/* --- Barre de navigation --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -49,8 +45,23 @@ body {
     gap: 40px;
 }
 
-.nav-oval a { text-decoration: none; font-weight: bold; font-size: 17px; text-transform: uppercase; }
-.nav-oval a i { font-size: 24px; color: #333; transition: color 0.3s ease; }
+.nav-oval a {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.nav-oval a i {
+    font-size: 24px;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.nav-oval a:hover i,
+.nav-oval a.active i {
+    color: #ffffff;
+}
 
 .user-link {
     text-decoration: none;
@@ -63,14 +74,25 @@ body {
     border-radius: 50%;
     transition: all 0.3s ease;
 }
-.user-link i { font-size: 20px; color: #333; transition: color 0.3s ease; }
 
-.nav-oval a:hover i, .nav-oval a.active i, .user-link.active i, .user-link:hover i { color: #ffffff; }
-.user-link.active, .user-link:hover { background-color: #333; transform: scale(1.05); }
+.user-link i {
+    font-size: 20px;
+    color: #333;
+    transition: color 0.3s ease;
+}
 
-/* =========================================
-   3. PANNEAUX (GAUCHE / DROITE)
-   ========================================= */
+.user-link.active,
+.user-link:hover {
+    background-color: #333;
+    transform: scale(1.05);
+}
+
+.user-link.active i,
+.user-link:hover i {
+    color: #ffffff;
+}
+
+/* --- Layout Principal --- */
 .content-area {
     padding: 40px;
     display: flex;
@@ -83,10 +105,13 @@ body {
     gap: 40px;
     flex-grow: 1;
     align-items: stretch;
-    max-height: calc(100vh - 120px);
 }
 
-.ticket-list-panel, .ticket-chat-panel {
+/* =========================================
+   BLOC GAUCHE : LISTE DES TICKETS
+   ========================================= */
+.ticket-list-panel {
+    flex: 1.2;
     background-color: #383838;
     border: 3px solid #3b6e15;
     border-radius: 8px;
@@ -95,14 +120,17 @@ body {
     flex-direction: column;
 }
 
-.ticket-list-panel { flex: 1.2; overflow-y: auto; }
-.ticket-chat-panel { flex: 1.8; overflow-y: auto; }
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
 
-/* =========================================
-   4. LISTE DES TICKETS (PANNEAU GAUCHE)
-   ========================================= */
-.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.panel-title { font-size: 16px; color: #fff; }
+.panel-title {
+    font-size: 16px;
+    color: #fff;
+}
 
 .create-ticket-btn {
     background-color: #3b6e15;
@@ -114,10 +142,22 @@ body {
     font-weight: bold;
     transition: background 0.2s;
 }
-.create-ticket-btn:hover { background-color: #3b821e; }
 
-.empty-state { color: #aaa; text-align: center; padding: 20px; }
-.ticket-cards-container { display: flex; flex-direction: column; gap: 10px; }
+.create-ticket-btn:hover {
+    background-color: #3b821e;
+}
+
+.empty-state {
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+}
+
+.ticket-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
 .ticket-card {
     text-decoration: none;
@@ -132,14 +172,17 @@ body {
     cursor: pointer;
     transition: background 0.2s;
 }
-.ticket-card:hover, .ticket-card.active-card { background-color: #505050; border-color: #666; }
+
+.ticket-card:hover, .ticket-card.active-card {
+    background-color: #505050;
+    border-color: #666;
+}
 
 .t-title { flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-sep { margin: 0 10px; color: #777; }
 .t-date { white-space: nowrap; }
 .t-author { width: 80px; }
 
-/* --- Badges --- */
 .t-badge {
     padding: 4px 12px;
     border-radius: 4px;
@@ -148,17 +191,24 @@ body {
     margin-left: 10px;
     text-align: center;
     min-width: 80px;
-    display: inline-block;
 }
+
 .badge-attente { color: #8ab4f8; border-color: #3a5c88; background-color: rgba(138, 180, 248, 0.1); }
 .badge-resolu { color: #81c995; border-color: #3b6b47; background-color: rgba(129, 201, 149, 0.1); }
-.badge-tutor { color: #f2c94c; border-color: #b38b22; background-color: rgba(242, 201, 76, 0.1); }
-.badge-unassigned { color: #ccc; border-color: #666; background-color: rgba(255, 255, 255, 0.1); }
-.badge-visibility { min-width: 40px; padding: 4px 8px; color: #eee; border-color: #777; }
 
 /* =========================================
-   5. HEADER DU CHAT (PANNEAU DROITE)
+   BLOC DROITE : CHAT
    ========================================= */
+.ticket-chat-panel {
+    flex: 1.8;
+    background-color: #383838;
+    border: 3px solid #3b6e15;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
 .chat-header {
     display: flex;
     justify-content: space-between;
@@ -167,18 +217,43 @@ body {
     padding-bottom: 15px;
     margin-bottom: 20px;
 }
-.chat-header h3 { font-size: 15px; font-weight: normal; color: #eee; }
-.ticket-meta { display: flex; align-items: center; }
 
-.empty-chat-header { justify-content: center; border: none; margin-top: 50px; }
-.empty-chat-header h3 { color: #aaa; text-align: center; }
+.chat-header h3 {
+    font-size: 15px;
+    font-weight: normal;
+    color: #eee;
+}
 
-/* =========================================
-   6. ZONE DE MESSAGES (BULLES PRIVÉES)
-   ========================================= */
-.chat-history { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; flex-shrink: 0; }
-.chat-message { display: flex; gap: 15px; align-items: flex-start; max-width: 80%; }
-.chat-message.outgoing { align-self: flex-end; flex-direction: row; }
+/* Modificateur quand aucun ticket n'est sélectionné */
+.empty-chat-header {
+    justify-content: center;
+    border: none;
+    margin-top: 50px;
+}
+
+.empty-chat-header h3 {
+    color: #aaa;
+}
+
+/* Zone des messages */
+.chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.chat-message {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    max-width: 80%;
+}
+
+.chat-message.outgoing {
+    align-self: flex-end;
+    flex-direction: row;
+}
 
 .chat-bubble {
     padding: 15px;
@@ -188,39 +263,42 @@ body {
     font-size: 14px;
     line-height: 1.5;
 }
+
 .incoming .chat-bubble { background-color: #dcdcdc; }
 .outgoing .chat-bubble { background-color: #ffffff; }
 
-.chat-message.description-message { max-width: 100%; width: 100%; }
-.chat-message.description-message .chat-bubble { flex-grow: 1; }
-
-.msg-time { display: block; text-align: right; font-size: 10px; color: #666; margin-top: 5px; }
-
-/* =========================================
-   7. ZONE FORUM (BLOCS PUBLICS)
-   ========================================= */
-.comments-list { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
-.forum-post { display: flex; gap: 15px; align-items: flex-start; width: 100%; }
-
-.forum-bubble {
-    background-color: #444;
-    padding: 15px 20px;
-    border-radius: 8px;
-    color: #eee;
-    font-size: 14px;
-    line-height: 1.5;
-    flex-grow: 1;
-    border: 1px solid #555;
+.msg-time {
+    display: block;
+    text-align: right;
+    font-size: 10px;
+    color: #666;
+    margin-top: 5px;
 }
-.forum-bubble-style { border-left: 4px solid #3b821e; background-color: #2b4021; }
 
-.post-header { font-size: 12px; color: #aaa; margin-bottom: 8px; border-bottom: 1px solid #555; padding-bottom: 5px; }
-.post-header strong { color: #fff; font-size: 13px; }
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.green-avatar { background-color: #3b821e; color: white; }
+.image-avatar { background-color: #1a2b4c; color: white; }
 
 /* =========================================
-   8. BARRE DE RÉPONSE & ACTIONS
+   FORMULAIRE DE REPONSE
    ========================================= */
-.chat-reply-form { display: flex; gap: 10px; align-items: center; }
+.chat-reply-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    border-top: 1px solid #555;
+    padding-top: 15px;
+}
 
 .chat-input {
     flex-grow: 1;
@@ -242,41 +320,153 @@ body {
     cursor: pointer;
     transition: background 0.2s;
 }
-.chat-submit-btn:hover { background: #3b821e; }
 
-.resolve-form { margin-top: 15px; text-align: right; }
-.resolve-btn { cursor: pointer; border: none; padding: 10px 20px; font-weight: bold; font-size: 14px; }
-
-/* =========================================
-   9. AVATARS
-   ========================================= */
-.chat-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    flex-shrink: 0;
-    color: white;
+.chat-submit-btn:hover {
+    background: #3b821e;
 }
-.green-avatar { background-color: #3b821e; }
-.image-avatar { background-color: #3b821e; }
-.forum-avatar { background-color: #3b821e; }
 
-/* =========================================
-   10. DESCRIPTION MARKDOWN
-   ========================================= */
-.ticket-desc-title { font-size: 1.2rem; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
-.markdown-content { word-wrap: break-word; line-height: 1.6; }
-.markdown-content ul, .markdown-content ol { margin-left: 20px; margin-bottom: 15px; }
-.markdown-content li { margin-bottom: 5px; }
-.markdown-content h1, .markdown-content h2, .markdown-content h3 { margin-top: 15px; margin-bottom: 10px; font-weight: bold; color: #222; }
+.chat-message.description-message {
+    max-width: 100%;
+    width: 100%;
+}
+
+.chat-message.description-message .chat-bubble {
+    flex-grow: 1;
+}
+
+.markdown-content {
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.markdown-content li {
+    margin-bottom: 5px;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #222;
+}
+
 .markdown-content h1 { font-size: 1.5rem; }
 .markdown-content h2 { font-size: 1.3rem; }
 .markdown-content h3 { font-size: 1.1rem; }
-.markdown-content code { font-family: 'Courier New', Courier, monospace; background-color: rgba(0, 0, 0, 0.05); padding: 2px 4px; border-radius: 4px; font-size: 0.9em; }
-.markdown-content pre code { background-color: transparent; padding: 0; color: inherit; }
-.markdown-content blockquote { border-left: 4px solid #3b6e15; padding-left: 15px; color: #555; font-style: italic; margin: 10px 0; }
-.markdown-content img { max-width: 100%; height: auto; border-radius: 4px; margin-top: 10px; }
+
+
+.markdown-content code {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.markdown-content pre code {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+}
+
+.markdown-content blockquote {
+    border-left: 4px solid #3b6e15;
+    padding-left: 15px;
+    color: #555;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+.markdown-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background-color: #383838;
+    border: 2px solid #3b6e15;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-label {
+    font-size: 12px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #3b6e15;
+    background-color: #383838;
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    box-shadow: 0 0 0 2px rgba(58, 105, 25, 0.3);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-filter {
+    background-color: #3b6e15;
+    color: #ffffff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.btn-filter:hover {
+    background-color: #2e5414;
+}
+
+.btn-reset {
+    background-color: #383838;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.btn-reset:hover {
+    background-color: #444444;
+}

@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../api/auth_api.php';
 require_once __DIR__ . '/../api/ticket_api.php';
 require_once __DIR__ . '/../api/comment_api.php';
+require_once __DIR__ . '/../api/filter_api.php';
 require_once __DIR__ . '/../../lib/Parsedown.php';
 
 // 2. Vérifier que l'utilisateur est connecté
@@ -17,7 +18,11 @@ $user_id = $_SESSION['user_id'];
 $user_login = $_SESSION['user_login'] ?? 'Utilisateur';
 
 // 3. Récupération des tickets
-$tickets = get_tickets();
+$f_priority = $_GET['priority'] ?? null;
+$f_status = $_GET['status'] ?? null;
+$f_category = $_GET['category'] ?? null;
+
+$tickets = get_filtered_tickets($user_id, $f_priority, $f_status, $f_category);
 
 // 4. Déterminer quel ticket afficher (celui de l'URL ou le 1er par défaut)
 $active_ticket_id = isset($_GET['id']) ? (int)$_GET['id'] : (!empty($tickets) ? $tickets[0]['id'] : null);
@@ -73,9 +78,51 @@ if ($active_ticket_id) {
                     </a>
                 </div>
 
+                <form method="GET" action="ticket.php" class="filter-bar">
+
+                    <div class="filter-group">
+                        <label class="filter-label">Priorité</label>
+                        <select name="priority" class="filter-select">
+                            <option value="">Toutes</option>
+                            <option value="Basse" <?php echo $f_priority == 'Basse' ? 'selected' : ''; ?>>Basse</option>
+                            <option value="Moyenne" <?php echo $f_priority == 'Moyenne' ? 'selected' : ''; ?>>Moyenne</option>
+                            <option value="Haute" <?php echo $f_priority == 'Haute' ? 'selected' : ''; ?>>Haute</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Statut</label>
+                        <select name="status" class="filter-select">
+                            <option value="">Tous</option>
+                            <option value="Ouvert" <?php echo $f_status == 'Ouvert' ? 'selected' : ''; ?>>Ouvert</option>
+                            <option value="En cours" <?php echo $f_status == 'En cours' ? 'selected' : ''; ?>>En cours</option>
+                            <option value="Résolu" <?php echo $f_status == 'Résolu' ? 'selected' : ''; ?>>Résolu</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Catégorie</label>
+                        <select name="category" class="filter-select">
+                            <option value="">Toutes</option>
+                            <option value="Cours" <?php echo $f_category == 'Cours' ? 'selected' : ''; ?>>Cours</option>
+                            <option value="TD" <?php echo $f_category == 'TD' ? 'selected' : ''; ?>>TD</option>
+                            <option value="TP" <?php echo $f_category == 'TP' ? 'selected' : ''; ?>>TP</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter" title="Filtrer">
+                            <i class="fa-solid fa-filter"></i>
+                        </button>
+                        <a href="ticket.php" class="btn-reset" title="Réinitialiser">
+                            <i class="fa-solid fa-xmark"></i>
+                        </a>
+                    </div>
+                </form>
+
                 <div class="ticket-cards-container">
                     <?php if (empty($tickets)): ?>
-                        <p class="empty-state">Vous n'avez aucun ticket pour le moment.</p>
+                        <p class="empty-state">Vous n'avez aucun ticket correspondant.</p>
                     <?php else: ?>
                         <?php foreach ($tickets as $t): ?>
                             <?php
@@ -85,7 +132,8 @@ if ($active_ticket_id) {
                             $date = isset($t['created_at']) ? date('d/m/Y H:i', strtotime($t['created_at'])) : '';
                             $author = htmlspecialchars($t['author_name'] ?? $user_login);
                             ?>
-                            <a href="ticket.php?id=<?= $t['id'] ?>" class="ticket-card <?= $is_active ?>">
+
+                            <a href="ticket.php?id=<?= $t['id'] ?><?= $f_priority ? '&priority='.$f_priority : '' ?><?= $f_status ? '&status='.$f_status : '' ?><?= $f_category ? '&category='.$f_category : '' ?>" class="ticket-card <?= $is_active ?>">
                                 <span class="t-title"><?= htmlspecialchars($t['title']) ?></span>
                                 <span class="t-sep">|</span>
                                 <span class="t-date"><?= $date ?></span>
@@ -119,7 +167,7 @@ if ($active_ticket_id) {
                             <?php if (!$is_my_ticket): ?><div class="chat-avatar green-avatar">T</div><?php endif; ?>
                             <div class="chat-bubble">
                                 <div class="ticket-description">
-                                    <h2 style="font-size: 1.2rem; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+                                    <h2 class="ticket-desc-title">
                                         <?= htmlspecialchars($active_ticket['title']) ?>
                                     </h2>
                                     <div class="markdown-content">

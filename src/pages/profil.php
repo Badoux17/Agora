@@ -77,7 +77,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
 <body>
 
 <div class="main-container">
-    <header class="navbar">
+    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">>
 
         <div class="logo-container">
             <div class="logo-circle">

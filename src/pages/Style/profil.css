@@ -162,7 +162,7 @@ h1 {
 
     gap: 90px; /* On écarte encore plus les deux colonnes (80px au lieu de 50px) */
     max-width: 1800px; /* On autorise le design à s'étaler encore plus sur les grands écrans */
-    width: 90%;
+    width: 70%;
     margin: 120px auto;
 }
 

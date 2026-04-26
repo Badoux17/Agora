@@ -5,8 +5,8 @@ require_once __DIR__ . '/../api/ticket_api.php';
 require_once __DIR__ . '/../api/comment_api.php';
 require_once __DIR__ . '/../api/filter_api.php';
 require_once __DIR__ . '/../../lib/Parsedown.php';
-
-// 2. Vérifier que l'utilisateur est connecté
+require_once __DIR__ . '/../api/profil_api.php';
+global $pdo;
 require_auth();
 $parsedown = new Parsedown();
 $parsedown->setSafeMode(true);
@@ -23,8 +23,11 @@ $f_status = $_GET['status'] ?? null;
 $f_category = $_GET['category'] ?? null;
 
 $tickets = get_filtered_tickets($user_id, $f_priority, $f_status, $f_category);
-
-// 4. Déterminer quel ticket afficher (celui de l'URL ou le 1er par défaut)
+$stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
+$stmt->execute([':id' => $user_id]);
+$userData = $stmt->fetch();
+$newLogin = trim($_POST['display_name']);
+$avatarId = (int)$userData['picture'];
 $active_ticket_id = isset($_GET['id']) ? (int)$_GET['id'] : (!empty($tickets) ? $tickets[0]['id'] : null);
 $active_ticket = null;
 $comments = [];
@@ -48,7 +51,22 @@ if ($active_ticket_id) {
 
 <div class="main-container">
     <header class="navbar">
-        <div class="logo">AGORA</div>
+        <div class="logo-container">
+            <div class="logo-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#383838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-20deg); width: 28px; height: 28px;">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                    <circle cx="8" cy="12" r="1.5" fill="#383838" stroke="none"></circle>
+                    <circle cx="12" cy="12" r="1.5" fill="#383838" stroke="none"></circle>
+                    <circle cx="16" cy="12" r="1.5" fill="#383838" stroke="none"></circle>
+                </svg>
+            </div>
+
+            <div class="logo-text">
+                <h1>AGORA</h1>
+                <p class="police_text">Ticket solution</p>
+            </div>
+
+        </div>
 
         <nav class="nav-oval">
             <a href="ticket.php" <?php if($page_en_cours == 'ticket') { echo 'class="active"'; } ?> title="Tickets">
@@ -63,7 +81,7 @@ if ($active_ticket_id) {
         </nav>
 
         <a href="profil.php" class="user-link <?php if($page_en_cours == 'profil') { echo 'active'; } ?>" title="Mon Profil">
-            <i class="fa-solid fa-user"></i>
+            <?= getAvatarSvg($avatarId) ?>
         </a>
     </header>
 

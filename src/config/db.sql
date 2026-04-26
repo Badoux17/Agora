@@ -11,6 +11,9 @@ CREATE TABLE users (
     pass_hash VARCHAR(255) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     role ENUM('student', 'tutor') NOT NULL DEFAULT 'student',
+    language ENUM('fr','en','es') NOT NULL DEFAULT 'fr',
+    picture INT NOT NULL DEFAULT 1,
+    color_banner VARCHAR(7) DEFAULT '#6c757d'
 
     is_active TINYINT(1) DEFAULT 1,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -23,9 +26,9 @@ CREATE TABLE tickets (
     title VARCHAR(150) NOT NULL,
     content TEXT NOT NULL,
 
-    category ENUM('Cours', 'TD', 'TP') NOT NULL,
+    category ENUM('CM', 'TD', 'TP') NOT NULL,
     priority ENUM('Basse', 'Moyenne', 'Haute') NOT NULL,
-    status ENUM('Ouvert', 'En cours', 'Résolu') NOT NULL DEFAULT 'Ouvert',
+    status ENUM('Ouvert', 'En cours', 'Resolu') NOT NULL DEFAULT 'Ouvert',
 
     visibility TINYINT(1) DEFAULT 1,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,

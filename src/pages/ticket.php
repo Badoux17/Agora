@@ -208,10 +208,11 @@ if ($active_ticket_id) {
                         <?php $is_my_ticket = ($active_ticket['author_id'] == $user_id);
                         $stmt->execute([':id' => $active_ticket['author_id']]);
                         $userData = $stmt->fetch();
-                        $avatarMess = (int)($userData['picture'] ?? 0);?>
+                        $avatarMess = (int)($userData['picture'] ?? 0);
+                        $bannerColorMess = $userData['color_banner'];?>
                         <div class="chat-message <?= $is_my_ticket ? 'outgoing' : 'incoming' ?> description-message">
                             <?php if (!$is_my_ticket): ?>
-                                <div class="chat-avatar green-avatar"> <?= getAvatarSvg($avatarMess) ?></div>
+                                <div class="chat-avatar green-avatar" style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
                             <?php endif; ?>
 
                             <div class="chat-bubble">
@@ -227,7 +228,7 @@ if ($active_ticket_id) {
                             </div>
 
                             <?php if ($is_my_ticket): ?>
-                                <div class="chat-avatar image-avatar"> <?= getAvatarSvg($avatarId) ?></div>
+                                <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarId) ?></div>
                             <?php endif; ?>
                         </div>
 
@@ -239,17 +240,18 @@ if ($active_ticket_id) {
                                 $stmt->execute([':id' => $comment['author_id']]);
                                 $userData = $stmt->fetch();
                                 $avatarMess = (int)($userData['picture'] ?? 0);
+                                $bannerColorMess = $userData['color_banner'];
                                 ?>
                                 <div class="chat-message <?= $c_msg_class ?>">
                                     <?php if (!$is_my_comment): ?>
-                                        <div class="chat-avatar green-avatar"> <?= getAvatarSvg($avatarMess) ?></div>
+                                        <div class="chat-avatar green-avatar" style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
                                     <?php endif; ?>
                                     <div class="chat-bubble">
                                         <p><?= nl2br(htmlspecialchars($comment['content'])) ?></p>
                                         <span class="msg-time"><?= date('H:i', strtotime($comment['created_at'])) ?></span>
                                     </div>
                                     <?php if ($is_my_comment): ?>
-                                        <div class="chat-avatar image-avatar"><?= getAvatarSvg($avatarMess) ?></div>
+                                        <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColorMess) ?>;"><?= getAvatarSvg($avatarMess) ?></div>
                                     <?php endif; ?>
                                 </div>
                             <?php endif; ?>
@@ -263,7 +265,7 @@ if ($active_ticket_id) {
                                 <input type="hidden" name="ticket_id" value="<?= $active_ticket['id'] ?>">
                                 <input type="hidden" name="source" value="ticket">
 
-                                <div class="chat-avatar image-avatar"> <?= getAvatarSvg($avatarId) ?></div>
+                                <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColor) ?>;"> <?= getAvatarSvg($avatarId) ?></div>
                                 <input type="text" name="content" placeholder="Réponse privée..." required class="chat-input">
                                 <button type="submit" class="chat-submit-btn">
                                     <i class="fa-solid fa-paper-plane"></i>
@@ -288,9 +290,10 @@ if ($active_ticket_id) {
                                 $stmt->execute([':id' => $comment['author_id']]);
                                 $userData = $stmt->fetch();
                                 $avatarMess = (int)($userData['picture'] ?? 0);
+                                $bannerColorMess = $userData['color_banner'];
                                 ?>
                                 <div class="forum-post reply-post">
-                                    <div class="chat-avatar forum-avatar"> <?= getAvatarSvg($avatarMess) ?></div>
+                                    <div class="chat-avatar forum-avatar"style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
                                     <div class="forum-bubble forum-bubble-style">
                                         <div class="post-header"><strong><?= htmlspecialchars($comment['author_name']) ?></strong> a répondu via le forum :</div>
                                         <p><?= nl2br(htmlspecialchars(substr($comment['content'], 7))) ?></p>

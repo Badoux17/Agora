@@ -3,6 +3,19 @@
     padding: 0;
     box-sizing: border-box;
 }
+@font-face {
+    font-family: 'Satoshi_black'; /* Le nom que tu choisis pour l'utiliser plus tard */
+    src: url('Satoshi-Black.otf') format('opentype');
+    font-weight: normal; /* Le poids par défaut */
+    font-style: normal;  /* Le style par défaut */
+}
+
+@font-face {
+    font-family: 'Satoshi_light'; /* Le nom que tu choisis pour l'utiliser plus tard */
+    src: url('Satoshi-Light.otf') format('opentype');
+    font-weight: normal; /* Le poids par défaut */
+    font-style: normal;  /* Le style par défaut */
+}
 
 body {
     font-family: Arial, sans-serif;
@@ -32,6 +45,7 @@ body {
     font-weight: 900;
     letter-spacing: 3px;
     color: #333;
+    font-family: Satoshi_black;
 }
 
 .nav-oval {
@@ -390,4 +404,96 @@ body {
     height: auto;
     border-radius: 4px;
     margin-top: 10px;
+}
+/* --- LE FOND VERT DU HEADER (Prend toute la largeur) --- */
+.main-header {
+    background-color: #3C6F06;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* --- LE CONTENEUR INTERNE (S'aligne avec le reste de ton app) --- */
+.header-content {
+    display: flex;
+    justify-content: space-between; /* Pousse le logo à gauche, les menus à droite */
+    align-items: center;
+    max-width: 1500px; /* Exactement la même largeur que ton .app-layout ! */
+    margin: 0 auto; /* Centre le contenu */
+    padding: 15px 40px;
+    box-sizing: border-box;
+}
+
+/* --- PARTIE GAUCHE (Logo) --- */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.logo-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.logo-text { display: flex; flex-direction: column; font-family: 'MaPolicePerso', sans-serif;}
+.logo-text h1 { margin: 0; color: #ffffff; font-size: 2rem; font-weight: bold; letter-spacing: 1px; line-height: 0.9; }
+.logo-text p { margin: 2px 0 0 0; color: #ffffff; font-size: 1rem; }
+
+
+/* --- PARTIE DROITE (Menu et Profil) --- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Espace entre la pilule et l'avatar */
+}
+
+/* La pilule de navigation */
+.nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.4); /* Le contour sombre */
+    border-radius: 30px; /* Forme de pilule arrondie */
+    padding: 8px 30px;
+}
+
+/* Les icônes dans la pilule */
+.nav-icon {
+    color: #2b2b2b; /* Couleur sombre pour les icônes */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.nav-icon:hover {
+    color: #000000;
+    transform: scale(1.1); /* Petit zoom au survol */
+}
+
+.nav-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Le cercle d'avatar à droite */
+.header-profile {
+    width: 45px;
+    height: 45px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    border: 2px solid #2b2b2b; /* Bordure sombre */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2b2b2b;
+    cursor: pointer;
+}
+
+.header-profile svg {
+    width: 24px;
+    height: 24px;
 }

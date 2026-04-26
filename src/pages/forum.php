@@ -180,7 +180,13 @@ if ($active_ticket_id) {
                         <div class="chat-history">
                             <div class="chat-message <?= ($active_ticket['author_id'] == $user_id) ? 'outgoing' : 'incoming' ?> description-message">
                                 <?php if ($active_ticket['author_id'] != $user_id): ?>
-                                    <div class="chat-avatar green-avatar"><?= strtoupper(substr($active_ticket['author_name'] ?? '??', 0, 2)) ?></div>
+                                    <?php
+                                    $stmt->execute([':id' => $active_ticket['author_id']]);
+                                    $userData = $stmt->fetch();
+                                    $avatarMess = (int)($userData['picture'] ?? 0);
+                                    $bannerColorMess = $userData['color_banner'];
+                                    ?>
+                                    <div class="chat-avatar green-avatar" style="background-color: <?= ($bannerColorMess) ?>;"><?= getAvatarSvg($avatarMess) ?></div>
                                 <?php endif; ?>
 
                                 <div class="chat-bubble">
@@ -189,22 +195,26 @@ if ($active_ticket_id) {
                                 </div>
 
                                 <?php if ($active_ticket['author_id'] == $user_id): ?>
-                                    <div class="chat-avatar image-avatar"><?= $user_initials ?></div>
+                                    <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColor) ?>;" ><?= getAvatarSvg($avatarId) ?></div>
                                 <?php endif; ?>
                             </div>
                             <?php foreach ($comments as $comment): ?>
                                 <?php if (strpos($comment['content'], '[FORUM]') !== 0): ?>
-                                    <?php $is_mine = ($comment['author_id'] == $user_id); ?>
+                                    <?php $is_mine = ($comment['author_id'] == $user_id);
+                                    $stmt->execute([':id' => $comment['author_id']]);
+                                    $userData = $stmt->fetch();
+                                    $avatarMess = (int)($userData['picture'] ?? 0);
+                                    $bannerColorMess = $userData['color_banner'];?>
                                     <div class="chat-message <?= $is_mine ? 'outgoing' : 'incoming' ?>">
                                         <?php if (!$is_mine): ?>
-                                            <div class="chat-avatar green-avatar"><?= strtoupper(substr($comment['author_name'] ?? 'TU', 0, 2)) ?></div>
+                                            <div class="chat-avatar green-avatar" style="background-color: <?= ($bannerColorMess) ?>;"><?= getAvatarSvg($avatarMess) ?></div>
                                         <?php endif; ?>
                                         <div class="chat-bubble">
                                             <p><?= nl2br(htmlspecialchars($comment['content'])) ?></p>
                                             <span class="msg-time"><?= date('H:i', strtotime($comment['created_at'])) ?></span>
                                         </div>
                                         <?php if ($is_mine): ?>
-                                            <div class="chat-avatar image-avatar"><?= $user_initials ?></div>
+                                            <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColor) ?>;"><?= getAvatarSvg($avatarId) ?></div>
                                         <?php endif; ?>
                                     </div>
                                 <?php endif; ?>
@@ -217,7 +227,7 @@ if ($active_ticket_id) {
                                         <input type="hidden" name="ticket_id" value="<?= $active_ticket['id'] ?>">
                                         <input type="hidden" name="source" value="forum">
 
-                                        <div class="chat-avatar image-avatar"><?= $user_initials ?></div>
+                                        <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColor) ?>;"><?= getAvatarSvg($avatarId) ?></div>
                                         <input type="text" name="content" placeholder="Ajouter un commentaire public..." required class="chat-input">
                                         <button type="submit" class="chat-submit-btn forum-blue-btn" title="Publier">
                                             <i class="fa-solid fa-paper-plane"></i>
@@ -229,8 +239,14 @@ if ($active_ticket_id) {
                             <div class="comments-list">
                                 <?php foreach ($comments as $comment): ?>
                                     <?php if (strpos($comment['content'], '[FORUM]') === 0): ?>
+                                        <?php
+                                        $stmt->execute([':id' => $comment['author_id']]);
+                                        $userData = $stmt->fetch();
+                                        $avatarMess = (int)($userData['picture'] ?? 0);
+                                        $bannerColorMess = $userData['color_banner'];
+                                        ?>
                                         <div class="forum-post reply-post">
-                                            <div class="chat-avatar forum-avatar"><?= strtoupper(substr($comment['author_name'] ?? 'TU', 0, 2)) ?></div>
+                                            <div class="chat-avatar forum-avatar"style="background-color: <?= ($bannerColorMess) ?>;"><?= getAvatarSvg($avatarMess) ?></div>
                                             <div class="forum-bubble forum-bubble-style">
                                                 <div class="post-header"><strong><?= htmlspecialchars($comment['author_name']) ?></strong> a répondu :</div>
                                                 <p><?= nl2br(htmlspecialchars(substr($comment['content'], 7))) ?></p>

@@ -482,3 +482,210 @@ h1 {
 
 
 
+.settings-main-panel {
+    display: none;
+}
+
+.settings-main-panel.active {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: #383838;
+    padding: 50px;
+    border-radius: 6px;
+    gap: 40px;
+    flex: 1;
+}
+
+.menu-item {
+    cursor: pointer;
+    padding: 12px 15px;
+    color: #b3b3b3;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #4a4a4a;
+    color: #ffffff;
+}
+
+.menu-item.active {
+    background-color: #4a4a4a;
+    color: #ffffff;
+    border-left: 3px solid #407516;
+}
+
+.language-form h2 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    margin-top: 0;
+}
+
+.language-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lang-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.lang-row input[type="radio"] {
+    display: none;
+}
+
+.lang-checkbox {
+    width: 38px;
+    height: 38px;
+    background-color: #383838;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.check-icon {
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s ease;
+}
+
+.lang-label-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #383838;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    padding: 0 15px;
+    height: 38px;
+    min-width: 140px;
+    color: #cccccc;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.lang-row input[type="radio"]:checked ~ .lang-checkbox {
+    background-color: #3C6F06;
+    border-color: #4a8a08;
+}
+
+.lang-row input[type="radio"]:checked ~ .lang-checkbox .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.lang-row input[type="radio"]:checked ~ .lang-label-box {
+    color: #ffffff;
+    border-color: #666666;
+}
+
+.lang-row:hover .lang-checkbox,
+.lang-row:hover .lang-label-box {
+    background-color: #454545;
+}
+
+.lang-row input[type="radio"]:checked:hover ~ .lang-checkbox {
+    background-color: #458007;
+}
+
+.stats-wrapper {
+    width: 100%;
+}
+
+.panel-heading {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-card {
+    background-color: transparent;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    padding: 15px 20px;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Style du conteneur du tableau pour éviter les débordements */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Style général du tableau */
+.shortcuts-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e6e5e5;
+    text-align: left;
+}
+
+/* Style de l'en-tête du tableau */
+.shortcuts-table th {
+    padding: 12px 15px;
+    border-bottom: 2px solid #4a4a4a;
+    color: #b3b3b3;
+    font-weight: normal;
+}
+
+/* Style des lignes du tableau */
+.shortcuts-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #4a4a4a;
+    vertical-align: middle;
+}
+
+/* Style visuel des touches de clavier (<kbd>) */
+kbd {
+    display: inline-block;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #1a1a1a;
+    border-bottom: 3px solid #1a1a1a; /* Crée l'effet de relief 3D */
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    margin: 0 2px;
+}
+
+
+
+

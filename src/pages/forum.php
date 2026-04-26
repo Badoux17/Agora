@@ -11,16 +11,18 @@ $parsedown->setSafeMode(true);
 
 $page_en_cours = 'forum';
 require_once __DIR__ . "/../api/profil_api.php";
-global $pdo;
 
+
+global $pdo;
 $user_id = $_SESSION['user_id'];
 $user_login = $_SESSION['user_login'] ?? 'Utilisateur';
-
+$page_en_cours = 'forum';
 $stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
 $stmt->execute([':id' => $user_id]);
 $userData = $stmt->fetch();
 $avatarId = (int)$userData['picture'];
 $bannerColor = $userData['color_banner'];
+
 
 ?>
 

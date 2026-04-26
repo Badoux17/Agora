@@ -123,7 +123,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                     <?= getAvatarSvg($avatarId) ?? '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#8cc63f"/></svg>' ?>
                 </div>
 
-                <h2 class="profile-name"><?= htmlspecialchars($user['login'] ?? 'Ugo HONG') ?></h2>
+                <h2 class="profile-name"><?= htmlspecialchars($_SESSION['user_login'] ?? 'Ugo HONG') ?></h2>
 
                 <a href="logout.php" class="profile-logout">Déconnecter</a>
             </div>
@@ -154,7 +154,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
             <form class="settings-form" method="POST" action="">
                 <div class="form-group">
                     <label>Nom d'affichage</label>
-                    <input type="text" id="display_name" value="Ugo HONG">
+                    <input type="text" id="display_name" value="<?php echo htmlspecialchars($_SESSION['user_login']); ?>">
                 </div>
 
                 <div class="form-group">
@@ -255,8 +255,8 @@ $avgWaitTime = get_user_avg_response_time($userId);
                     <div class="preview-content-h">
                         <div class="preview-avatar-h"></div>
                         <div class="preview-info-h">
-                            <h2>Ugo HONG</h2>
-                            <p>Etudiant</p>
+                            <h2><?php echo htmlspecialchars($_SESSION['user_login']); ?></h2>
+                            <p><?php echo htmlspecialchars($_SESSION['user_role']); ?></p>
                         </div>
                     </div>
                 </div>

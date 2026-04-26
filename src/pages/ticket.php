@@ -24,7 +24,10 @@ $f_priority = $_GET['priority'] ?? null;
 $f_status = $_GET['status'] ?? null;
 $f_category = $_GET['category'] ?? null;
 
-$tickets = get_filtered_tickets($user_id, $f_priority, $f_status, $f_category);
+if($_SESSION['user_role'] === 'tutor') {
+    $tickets = get_filtered_tickets_tutor($user_id, $f_priority, $f_status, $f_category);
+}
+else $tickets = get_filtered_tickets($user_id, $f_priority, $f_status, $f_category);
 
 // Récupération de l'avatar personnalisé de l'utilisateur
 $stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
@@ -41,6 +44,7 @@ if ($active_ticket_id) {
     $comments = get_comments_by_ticket_id($active_ticket_id);
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -126,7 +130,7 @@ if ($active_ticket_id) {
                         <label class="filter-label">Catégorie</label>
                         <select name="category" class="filter-select">
                             <option value="">Toutes</option>
-                            <option value="Cours" <?php echo $f_category == 'Cours' ? 'selected' : ''; ?>>Cours</option>
+                            <option value="CM" <?php echo $f_category == 'CM' ? 'selected' : ''; ?>>CM</option>
                             <option value="TD" <?php echo $f_category == 'TD' ? 'selected' : ''; ?>>TD</option>
                             <option value="TP" <?php echo $f_category == 'TP' ? 'selected' : ''; ?>>TP</option>
                         </select>

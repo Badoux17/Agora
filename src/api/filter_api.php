@@ -30,6 +30,41 @@ function get_filtered_tickets($user_id, $priority = null, $status = null, $categ
     return $stmt->fetchAll();
 }
 
+function get_filtered_tickets_tutor($user_id, $priority = null, $status = null, $category = null) {
+    global $pdo;
+
+    $user_id = $_SESSION['user_id'];
+
+    $sql = "SELECT t.*, u.login as author_name 
+            FROM tickets t 
+            JOIN users u ON t.author_id = u.id 
+            WHERE (t.assign_to = :user_id OR t.assign_to IS NULL)";
+
+    $params = [':user_id' => $user_id];
+
+    if ($priority) {
+        $sql .= " AND t.priority = :priority";
+        $params[':priority'] = $priority;
+    }
+
+    if ($status) {
+        $sql .= " AND t.status = :status";
+        $params[':status'] = $status;
+    }
+
+    if ($category) {
+        $sql .= " AND t.category = :category";
+        $params[':category'] = $category;
+    }
+
+    $sql .= " ORDER BY t.created_at DESC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+
+    return $stmt->fetchAll();
+}
+
 function get_filtered_public_tickets($priority = null, $status = null, $category = null) {
     global $pdo;
 

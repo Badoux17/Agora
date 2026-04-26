@@ -7,6 +7,7 @@ require_once __DIR__ . '/../api/filter_api.php';
 require_once __DIR__ . '/../../lib/Parsedown.php';
 require_once __DIR__ . '/../api/profil_api.php';
 global $pdo;
+
 require_auth();
 $parsedown = new Parsedown();
 $parsedown->setSafeMode(true);
@@ -16,18 +17,21 @@ $page_en_cours = 'ticket';
 
 $user_id = $_SESSION['user_id'];
 $user_login = $_SESSION['user_login'] ?? 'Utilisateur';
+$user_initials = strtoupper(substr($user_login, 0, 2));
 
-// 3. Récupération des tickets
+// 3. Récupération des tickets avec filtres
 $f_priority = $_GET['priority'] ?? null;
 $f_status = $_GET['status'] ?? null;
 $f_category = $_GET['category'] ?? null;
 
 $tickets = get_filtered_tickets($user_id, $f_priority, $f_status, $f_category);
+
+// Récupération de l'avatar personnalisé de l'utilisateur
 $stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
 $stmt->execute([':id' => $user_id]);
 $userData = $stmt->fetch();
-$newLogin = trim($_POST['display_name']);
-$avatarId = (int)$userData['picture'];
+$avatarId = (int)($userData['picture'] ?? 0);
+
 $active_ticket_id = isset($_GET['id']) ? (int)$_GET['id'] : (!empty($tickets) ? $tickets[0]['id'] : null);
 $active_ticket = null;
 $comments = [];
@@ -65,7 +69,6 @@ if ($active_ticket_id) {
                 <h1>AGORA</h1>
                 <p class="police_text">Ticket solution</p>
             </div>
-
         </div>
 
         <nav class="nav-oval">
@@ -91,13 +94,14 @@ if ($active_ticket_id) {
             <div class="ticket-list-panel">
                 <div class="panel-header">
                     <h2 class="panel-title">Mes tickets</h2>
-                    <a href="create.php" class="create-ticket-btn" title="Créer un ticket">
-                        <i class="fa-solid fa-plus"></i> Nouveau
-                    </a>
+                    <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] !== 'tutor'): ?>
+                        <a href="create.php" class="create-ticket-btn" title="Créer un ticket">
+                            <i class="fa-solid fa-plus"></i> Nouveau
+                        </a>
+                    <?php endif; ?>
                 </div>
 
                 <form method="GET" action="ticket.php" class="filter-bar">
-
                     <div class="filter-group">
                         <label class="filter-label">Priorité</label>
                         <select name="priority" class="filter-select">
@@ -146,7 +150,7 @@ if ($active_ticket_id) {
                             <?php
                             $is_active = ($t['id'] == $active_ticket_id) ? 'active-card' : '';
                             $status = $t['status'] ?? 'En attente';
-                            $badge_class = (strtolower($status) == 'résolu' || strtolower($status) == 'fermé') ? 'badge-resolu' : 'badge-attente';
+                            $badge_class = (stripos($status, 'solu') !== false || strtolower($status) == 'fermé') ? 'badge-resolu' : 'badge-attente';
                             $date = isset($t['created_at']) ? date('d/m/Y H:i', strtotime($t['created_at'])) : '';
                             $author = htmlspecialchars($t['author_name'] ?? $user_login);
                             ?>
@@ -165,24 +169,43 @@ if ($active_ticket_id) {
             </div>
 
             <div class="ticket-chat-panel">
-
                 <?php if ($active_ticket): ?>
                     <?php
                     $active_status = $active_ticket['status'] ?? 'En attente';
-                    $active_badge = (strtolower($active_status) == 'résolu' || strtolower($active_status) == 'fermé') ? 'badge-resolu' : 'badge-attente';
+                    $active_badge = (stripos($active_status, 'solu') !== false || strtolower($active_status) == 'fermé') ? 'badge-resolu' : 'badge-attente';
+
+                    // Logique de visibilité
+                    $vis_icon = 'fa-lock-open';
+                    $vis_title = 'Public';
+                    if (isset($active_ticket['visibility']) && $active_ticket['visibility'] == 0) {
+                        $vis_icon = 'fa-lock';
+                        $vis_title = 'Privé';
+                    }
                     ?>
+
                     <div class="chat-header">
                         <h3><strong>Aperçu :</strong> <?= htmlspecialchars($active_ticket['title']) ?></h3>
-                        <span class="t-badge <?= $active_badge ?>"><?= htmlspecialchars($active_status) ?></span>
+                        <div class="ticket-meta">
+                            <?php if (!empty($active_ticket['assign_name'])): ?>
+                                <span class="t-badge badge-tutor" title="Tuteur assigné"><i class="fa-solid fa-user-tie"></i> <?= htmlspecialchars($active_ticket['assign_name']) ?></span>
+                            <?php elseif (!empty($active_ticket['assign_to'])): ?>
+                                <span class="t-badge badge-tutor" title="Tuteur assigné"><i class="fa-solid fa-user-tie"></i> ID: <?= htmlspecialchars($active_ticket['assign_to']) ?></span>
+                            <?php else: ?>
+                                <span class="t-badge badge-unassigned" title="Aucun tuteur assigné"><i class="fa-solid fa-user-xmark"></i> Non assigné</span>
+                            <?php endif; ?>
+
+                            <span class="t-badge badge-visibility" title="<?= $vis_title ?>"><i class="fa-solid <?= $vis_icon ?>"></i></span>
+                            <span class="t-badge <?= $active_badge ?>"><?= htmlspecialchars($active_status) ?></span>
+                        </div>
                     </div>
 
                     <div class="chat-history">
-                        <?php
-                        $is_my_ticket = ($active_ticket['author_id'] == $user_id);
-                        $msg_class = $is_my_ticket ? 'outgoing' : 'incoming';
-                        ?>
-                        <div class="chat-message <?= $msg_class ?> description-message">
-                            <?php if (!$is_my_ticket): ?><div class="chat-avatar green-avatar">T</div><?php endif; ?>
+                        <?php $is_my_ticket = ($active_ticket['author_id'] == $user_id); ?>
+                        <div class="chat-message <?= $is_my_ticket ? 'outgoing' : 'incoming' ?> description-message">
+                            <?php if (!$is_my_ticket): ?>
+                                <div class="chat-avatar green-avatar"><?= strtoupper(substr($active_ticket['author_name'] ?? '??', 0, 2)) ?></div>
+                            <?php endif; ?>
+
                             <div class="chat-bubble">
                                 <div class="ticket-description">
                                     <h2 class="ticket-desc-title">
@@ -194,36 +217,74 @@ if ($active_ticket_id) {
                                 </div>
                                 <span class="msg-time"><?= date('H:i', strtotime($active_ticket['created_at'])) ?></span>
                             </div>
-                            <?php if ($is_my_ticket): ?><div class="chat-avatar image-avatar"><i class="fa-solid fa-user"></i></div><?php endif; ?>
+
+                            <?php if ($is_my_ticket): ?>
+                                <div class="chat-avatar image-avatar"><i class="fa-solid fa-user"></i></div>
+                            <?php endif; ?>
                         </div>
 
                         <?php foreach ($comments as $comment): ?>
-                            <?php
-                            $is_my_comment = ($comment['author_id'] == $user_id);
-                            $c_msg_class = $is_my_comment ? 'outgoing' : 'incoming';
-                            $initials = strtoupper(substr($comment['author_name'] ?? 'TU', 0, 2));
-                            ?>
-                            <div class="chat-message <?= $c_msg_class ?>">
-                                <?php if (!$is_my_comment): ?><div class="chat-avatar green-avatar"><?= $initials ?></div><?php endif; ?>
-                                <div class="chat-bubble">
-                                    <p><?= nl2br(htmlspecialchars($comment['content'])) ?></p>
-                                    <span class="msg-time"><?= date('H:i', strtotime($comment['created_at'])) ?></span>
+                            <?php if (strpos($comment['content'], '[FORUM]') !== 0): ?>
+                                <?php
+                                $is_my_comment = ($comment['author_id'] == $user_id);
+                                $c_msg_class = $is_my_comment ? 'outgoing' : 'incoming';
+                                $initials = strtoupper(substr($comment['author_name'] ?? 'TU', 0, 2));
+                                ?>
+                                <div class="chat-message <?= $c_msg_class ?>">
+                                    <?php if (!$is_my_comment): ?>
+                                        <div class="chat-avatar green-avatar"><?= $initials ?></div>
+                                    <?php endif; ?>
+                                    <div class="chat-bubble">
+                                        <p><?= nl2br(htmlspecialchars($comment['content'])) ?></p>
+                                        <span class="msg-time"><?= date('H:i', strtotime($comment['created_at'])) ?></span>
+                                    </div>
+                                    <?php if ($is_my_comment): ?>
+                                        <div class="chat-avatar image-avatar"><i class="fa-solid fa-user"></i></div>
+                                    <?php endif; ?>
                                 </div>
-                                <?php if ($is_my_comment): ?><div class="chat-avatar image-avatar"><i class="fa-solid fa-user"></i></div><?php endif; ?>
-                            </div>
+                            <?php endif; ?>
                         <?php endforeach; ?>
                     </div>
 
-                    <?php if (strtolower($active_status) != 'résolu' && strtolower($active_status) != 'fermé'): ?>
-                        <form action="api/comment_api.php" method="POST" class="chat-reply-form">
-                            <input type="hidden" name="action" value="add_comment">
-                            <input type="hidden" name="ticket_id" value="<?= $active_ticket['id'] ?>">
-                            <input type="text" name="content" placeholder="Écrire une réponse..." required class="chat-input">
-                            <button type="submit" class="chat-submit-btn">
-                                <i class="fa-solid fa-paper-plane"></i>
-                            </button>
-                        </form>
+                    <?php if (stripos($active_status, 'solu') === false && strtolower($active_status) != 'fermé'): ?>
+                        <div class="chat-reply-container" style="border-top: 1px solid #555; padding-top: 15px; margin-top: 20px;">
+                            <form action="../api/comment_api.php" method="POST" class="chat-reply-form" style="border-top: none; padding-top: 0; margin-top: 0;">
+                                <input type="hidden" name="action" value="add_comment">
+                                <input type="hidden" name="ticket_id" value="<?= $active_ticket['id'] ?>">
+                                <input type="hidden" name="source" value="ticket">
+
+                                <div class="chat-avatar image-avatar"><?= $user_initials ?></div>
+                                <input type="text" name="content" placeholder="Réponse privée..." required class="chat-input">
+                                <button type="submit" class="chat-submit-btn">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+
+                            <form action="../api/ticket_api.php" method="POST" class="resolve-form">
+                                <input type="hidden" name="action" value="update_status">
+                                <input type="hidden" name="ticket_id" value="<?= $active_ticket['id'] ?>">
+                                <input type="hidden" name="status" value="Résolu">
+                                <button type="submit" class="resolve-btn t-badge badge-resolu">
+                                    <i class="fa-solid fa-check"></i> Marquer comme résolu
+                                </button>
+                            </form>
+                        </div>
                     <?php endif; ?>
+
+                    <div class="comments-list">
+                        <?php foreach ($comments as $comment): ?>
+                            <?php if (strpos($comment['content'], '[FORUM]') === 0): ?>
+                                <div class="forum-post reply-post">
+                                    <div class="chat-avatar forum-avatar"><?= strtoupper(substr($comment['author_name'] ?? 'TU', 0, 2)) ?></div>
+                                    <div class="forum-bubble forum-bubble-style">
+                                        <div class="post-header"><strong><?= htmlspecialchars($comment['author_name']) ?></strong> a répondu via le forum :</div>
+                                        <p><?= nl2br(htmlspecialchars(substr($comment['content'], 7))) ?></p>
+                                        <span class="msg-time"><?= date('d/m/Y à H:i', strtotime($comment['created_at'])) ?></span>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </div>
 
                 <?php else: ?>
                     <div class="chat-header empty-chat-header">

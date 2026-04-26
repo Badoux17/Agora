@@ -319,7 +319,7 @@ body {
 .chat-history {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
     margin-bottom: 20px;
     flex-shrink: 0;
     overflow-y: auto;
@@ -424,7 +424,6 @@ body {
    10. DESCRIPTION MARKDOWN
    ========================================= */
 .ticket-desc-title { font-size: 1.2rem; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
-
 .markdown-content { word-wrap: break-word; line-height: 1.6; }
 .markdown-content ul, .markdown-content ol { margin-left: 20px; margin-bottom: 15px; }
 .markdown-content li { margin-bottom: 5px; }

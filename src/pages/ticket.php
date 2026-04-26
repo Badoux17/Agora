@@ -6,7 +6,8 @@ require_once __DIR__ . '/../api/comment_api.php';
 require_once __DIR__ . '/../api/filter_api.php';
 require_once __DIR__ . '/../../lib/Parsedown.php';
 require_once __DIR__ . '/../api/profil_api.php';
-global $pdo;
+require_once __DIR__ . '/../api/lang_api.php';
+global $pdo,$lang;
 
 require_auth();
 $parsedown = new Parsedown();
@@ -98,39 +99,39 @@ if ($active_ticket_id) {
 
             <div class="ticket-list-panel">
                 <div class="panel-header">
-                    <h2 class="panel-title">Mes tickets</h2>
+                    <h2 class="panel-title"><?= $lang['my_tickets'] ?></h2>
                     <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] !== 'tutor'): ?>
                         <a href="create.php" style="background-color: <?= ($bannerColor) ?>;" class="create-ticket-btn" title="Créer un ticket" >
-                            <i class="fa-solid fa-plus"></i> Nouveau
+                            <i class="fa-solid fa-plus"></i> <?= $lang['btn_new'] ?>
                         </a>
                     <?php endif; ?>
                 </div>
 
                 <form method="GET" action="ticket.php" style="border-color: <?= ($bannerColor) ?>;" class="filter-bar">
                     <div class="filter-group" >
-                        <label class="filter-label">Priorité</label>
+                        <label class="filter-label"><?= $lang['filter_priority'] ?></label>
                         <select name="priority" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
-                            <option value="">Toutes</option>
-                            <option value="Basse" <?php echo $f_priority == 'Basse' ? 'selected' : ''; ?>>Basse</option>
-                            <option value="Moyenne" <?php echo $f_priority == 'Moyenne' ? 'selected' : ''; ?>>Moyenne</option>
-                            <option value="Haute" <?php echo $f_priority == 'Haute' ? 'selected' : ''; ?>>Haute</option>
+                            <option value=""><?= $lang['all_m'] ?></option>
+                            <option value="Basse" <?php echo $f_priority == 'Basse' ? 'selected' : ''; ?>><?= $lang['prio_low'] ?></option>
+                            <option value="Moyenne" <?php echo $f_priority == 'Moyenne' ? 'selected' : ''; ?>><?= $lang['prio_medium'] ?></option>
+                            <option value="Haute" <?php echo $f_priority == 'Haute' ? 'selected' : ''; ?>><?= $lang['prio_high'] ?></option>
                         </select>
                     </div>
 
                     <div class="filter-group">
-                        <label class="filter-label">Statut</label>
+                        <label class="filter-label"><?= $lang['filter_status'] ?></label>
                         <select name="status" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
-                            <option value="">Tous</option>
-                            <option value="Ouvert" <?php echo $f_status == 'Ouvert' ? 'selected' : ''; ?>>Ouvert</option>
-                            <option value="En cours" <?php echo $f_status == 'En cours' ? 'selected' : ''; ?>>En cours</option>
-                            <option value="Résolu" <?php echo $f_status == 'Résolu' ? 'selected' : ''; ?>>Résolu</option>
+                            <option value=""><?= $lang['all_f'] ?></option>
+                            <option value="Ouvert" <?php echo $f_status == 'Ouvert' ? 'selected' : ''; ?>><?= $lang['status_open'] ?></option>
+                            <option value="En cours" <?php echo $f_status == 'En cours' ? 'selected' : ''; ?>><?= $lang['status_inprogress'] ?></option>
+                            <option value="Résolu" <?php echo $f_status == 'Résolu' ? 'selected' : ''; ?>><?= $lang['status_resolved'] ?></option>
                         </select>
                     </div>
 
                     <div class="filter-group">
-                        <label class="filter-label">Catégorie</label>
+                        <label class="filter-label"><?= $lang['filter_category'] ?></label>
                         <select name="category" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
-                            <option value="">Toutes</option>
+                            <option value=""><?= $lang['all_m'] ?></option>
                             <option value="CM" <?php echo $f_category == 'CM' ? 'selected' : ''; ?>>CM</option>
                             <option value="TD" <?php echo $f_category == 'TD' ? 'selected' : ''; ?>>TD</option>
                             <option value="TP" <?php echo $f_category == 'TP' ? 'selected' : ''; ?>>TP</option>
@@ -149,7 +150,7 @@ if ($active_ticket_id) {
 
                 <div class="ticket-cards-container">
                     <?php if (empty($tickets)): ?>
-                        <p class="empty-state">Vous n'avez aucun ticket correspondant.</p>
+                        <p class="empty-state"><?= $lang[''] ?>Vous n'avez aucun ticket correspondant.</p>
                     <?php else: ?>
                         <?php foreach ($tickets as $t): ?>
                             <?php

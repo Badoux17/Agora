@@ -4,8 +4,14 @@ require_once __DIR__ . '/../api/ticket_api.php';
 
 require_auth();
 
-// On met une valeur qui ne correspond à aucun lien pour n'avoir rien d'actif
+if ($_SESSION['user_role'] === 'tutor') {
+    header("Location: ticket.php");
+    exit();
+}
+
 $page_en_cours = 'none';
+
+$tutors = get_tutors();
 ?>
 
 <!DOCTYPE html>
@@ -20,11 +26,10 @@ $page_en_cours = 'none';
     <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
 </head>
 <body class="dark-page">
+
 <?php if (isset($_GET['error'])): ?>
     <?php
-    // On récupère le message d'erreur, ou un message par défaut si rien n'est précisé
     $error_message = $_SESSION['flash_error'] ?? "Une erreur inattendue est survenue.";
-    // On supprime le message de la session pour qu'il ne s'affiche qu'une seule fois
     unset($_SESSION['flash_error']);
     ?>
     <div id="errorPopup" class="popup-overlay">
@@ -71,9 +76,7 @@ $page_en_cours = 'none';
             <div class="form-container">
 
                 <div class="form-header">
-                    <h3 style="color: white; margin-bottom: 20px;">
-                        <i class="fa-solid fa-pen-to-square"></i> Créer un nouveau ticket
-                    </h3>
+                    <h3><i class="fa-solid fa-pen-to-square"></i> Créer un nouveau ticket</h3>
                 </div>
 
                 <form action="../api/ticket_api.php" method="POST" class="create-form">
@@ -88,7 +91,7 @@ $page_en_cours = 'none';
                         <div class="form-group">
                             <label>Catégorie</label>
                             <select name="category">
-                                <option value="Cours">CM</option>
+                                <option value="CM">CM</option>
                                 <option value="TD">TD</option>
                                 <option value="TP">TP</option>
                             </select>
@@ -103,6 +106,27 @@ $page_en_cours = 'none';
                         </div>
                     </div>
 
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Visibilité</label>
+                            <select name="visibility">
+                                <option value="1">Public (Visible par tous)</option>
+                                <option value="0">Privé (Seulement tuteurs)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Assigner à un tuteur (Optionnel)</label>
+                            <input type="text" id="tutor_search" list="tutors-list" placeholder="Tapez le nom d'un tuteur...">
+                            <input type="hidden" name="assign_to" id="tutor_id">
+
+                            <datalist id="tutors-list">
+                                <?php foreach ($tutors as $tutor): ?>
+                                    <option value="<?= htmlspecialchars($tutor['login']) ?>" data-id="<?= $tutor['id'] ?>"></option>
+                                <?php endforeach; ?>
+                            </datalist>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label>Description</label>
                         <textarea name="content" id="markdown-editor"></textarea>
@@ -114,7 +138,8 @@ $page_en_cours = 'none';
                     </div>
                 </form>
 
-            </div> </div>
+            </div>
+        </div>
     </main>
 </div>
 
@@ -147,6 +172,23 @@ $page_en_cours = 'none';
             easyMDE.codemirror.focus();
         }
     });
+
+    const tutorSearch = document.getElementById('tutor_search');
+    const tutorIdInput = document.getElementById('tutor_id');
+    const tutorsList = document.getElementById('tutors-list');
+
+    if(tutorSearch && tutorsList) {
+        tutorSearch.addEventListener('input', function() {
+            const options = tutorsList.options;
+            tutorIdInput.value = "";
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].value === tutorSearch.value) {
+                    tutorIdInput.value = options[i].getAttribute('data-id');
+                    break;
+                }
+            }
+        });
+    }
 </script>
 
 </body>

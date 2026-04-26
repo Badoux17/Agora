@@ -1,71 +1,4 @@
-/* Réinitialisation des marges par défaut */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background-color: #ffffff; /* Le fond de la page devient blanc */
-}
-
-/* Le conteneur principal prend désormais tout l'écran */
-.main-container {
-    width: 100%;
-    min-height: 100vh; /* 100vh = 100% de la hauteur de l'écran */
-    background-color: #ffffff;
-    /* J'ai retiré les bordures et les ombres pour un rendu "plein écran" propre */
-}
-
-/* Barre de navigation */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 40px;
-    border-bottom: 1px solid #eee;
-    background-color: #3b6e15; /* S'assure que la barre du haut reste blanche */
-}
-
-/* --- Style des icônes FontAwesome --- */
-
-/* Icônes du menu ovale */
-.nav-oval a i {
-    font-size: 24px; /* Règle la taille des icônes ici */
-    color: #333;     /* Couleur grise/noire de base */
-    transition: color 0.3s ease;
-}
-
-/* Couleur quand on survole ou quand la page est active */
-.nav-oval a:hover i,
-.nav-oval a.active i {
-    color: #ffffff; /* Bleu */
-}
-
-/* On enlève le trait de soulignement bleu qu'on avait mis avant pour le texte */
-.nav-oval a.active {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-/* Rapprochement des icônes dans l'ovale */
-.nav-oval {
-    padding: 8px 30px;
-    gap: 40px;
-}
-
-/* Icône du bouton utilisateur */
-.user-link i {
-    font-size: 20px;
-    color: #333;
-    transition: color 0.3s ease;
-}
-
-.user-link:hover i,
-.user-link.active i {
-    color: #3b6e15; /* L'icône devient bleue aussi ! */
-}
+@import url('ticket.css');
 
 
 /* Style du Logo */
@@ -247,4 +180,22 @@ h1 {
 .header-profile svg {
     width: 24px;
     height: 24px;
+/* =========================================
+   ESPACEMENT ET POSITIONNEMENT DU FLUX
+   ========================================= */
+.forum-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* =========================================
+   BARRE DE RÉPONSE EXACTE
+   ========================================= */
+.forum-reply-container {
+    background-color: #2b2b2b ;
+    border: 1px dashed #666 ;
+    padding: 15px 20px ;
+    border-radius: 8px;
+    margin: 5px 0 15px 0 ;
 }

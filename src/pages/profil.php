@@ -1,5 +1,39 @@
 <?php
-$page_en_cours = 'profil';
+require_once __DIR__ . "/../api/auth_api.php";
+require_once __DIR__ . "/../api/profil_api.php";
+
+require_auth();
+global $pdo;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['selected_avatar'])) {
+    $userId = $_SESSION['user_id'];
+    $newAvatar = (int)$_POST['selected_avatar'];
+    $newColor = $_POST['banner_color'];
+
+    try {
+        $sql = "UPDATE users SET picture = :picture, color_banner = :color WHERE id = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+                ':picture' => $newAvatar,
+                ':color' => $newColor,
+                ':id' => $userId
+        ]);
+
+        header("Location: " . $_SERVER['PHP_SELF'] . "?success=1");
+        exit();
+    } catch (PDOException $e) {
+        error_log("Update failed: " . $e->getMessage());
+    }
+}
+
+$userId = $_SESSION['user_id'];
+$stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
+$stmt->execute([':id' => $userId]);
+$userData = $stmt->fetch();
+$newLogin = trim($_POST['display_name']);
+
+$avatarId = (int)$userData['picture'];
+$bannerColor = $userData['color_banner'];
 ?>
 
 <!DOCTYPE html>
@@ -45,7 +79,7 @@ $page_en_cours = 'profil';
         </nav>
 
         <a href="profil.php" class="user-link <?php if($page_en_cours == 'profil') { echo 'active'; } ?>" title="Mon Profil">
-            <i class="fa-solid fa-user"></i>
+            <?= getAvatarSvg($avatarId) ?>
         </a>
     </header>
 
@@ -54,13 +88,13 @@ $page_en_cours = 'profil';
         <aside class="sidebar-container">
 
             <div class="profile-card">
-                <div class="profile-banner" style="background-color: <?= htmlspecialchars($user['banner_color'] ?? '#407516') ?>;"></div>
+                <div class="profile-banner" style="background-color: <?= getBannerColor($bannerColor) ?? '#407516' ?>;"></div>
 
                 <div class="profile-avatar">
-                    <?= $user['profile_pic'] ?? '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#8cc63f"/></svg>' ?>
+                    <?= getAvatarSvg($avatarId) ?? '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#8cc63f"/></svg>' ?>
                 </div>
 
-                <h2 class="profile-name"><?= htmlspecialchars($user['display_name'] ?? 'Ugo HONG') ?></h2>
+                <h2 class="profile-name"><?= htmlspecialchars($user['login'] ?? 'Ugo HONG') ?></h2>
 
                 <a href="logout.php" class="profile-logout">Déconnecter</a>
             </div>
@@ -177,7 +211,7 @@ $page_en_cours = 'profil';
                         <div class="color-result" style="background-color: #3C6F06;">
                             <span class="hex-value">#3C6F06</span>
 
-                            <input type="color" id="hidden_color_input" value="#3c6f06">
+                            <input type="color" id="hidden_color_input" name="banner_color" value="#3c6f06">
                         </div>
 
                     </div>

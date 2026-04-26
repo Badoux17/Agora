@@ -4,9 +4,12 @@ require_once __DIR__ . '/../api/auth_api.php';
 require_once __DIR__ . '/../api/ticket_api.php';
 require_once __DIR__ . '/../api/comment_api.php';
 require_once __DIR__ . '/../../lib/Parsedown.php';
+require_once __DIR__ . "/../api/profil_api.php";
 
 // 2. Vérifier que l'utilisateur est connecté
 require_auth();
+
+global $pdo;
 $parsedown = new Parsedown();
 $parsedown->setSafeMode(true);
 
@@ -15,6 +18,12 @@ $page_en_cours = 'ticket';
 
 $user_id = $_SESSION['user_id'];
 $user_login = $_SESSION['user_login'] ?? 'Utilisateur';
+
+$stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
+$stmt->execute([':id' => $user_id]);
+$userData = $stmt->fetch();
+$avatarId = (int)$userData['picture'];
+$bannerColor = $userData['color_banner'];
 
 // 3. Récupération des tickets
 $tickets = get_tickets();
@@ -72,7 +81,7 @@ if ($active_ticket_id) {
         </nav>
 
         <a href="profil.php" class="user-link <?php if($page_en_cours == 'profil') { echo 'active'; } ?>" title="Mon Profil">
-            <i class="fa-solid fa-user"></i>
+            <?= getAvatarSvg($avatarId) ?>
         </a>
     </header>
 

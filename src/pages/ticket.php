@@ -59,7 +59,7 @@ if ($active_ticket_id) {
 <body>
 
 <div class="main-container">
-    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">>
+    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">
         <div class="logo-container">
             <div class="logo-circle">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#383838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-20deg); width: 28px; height: 28px;">
@@ -100,16 +100,16 @@ if ($active_ticket_id) {
                 <div class="panel-header">
                     <h2 class="panel-title">Mes tickets</h2>
                     <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] !== 'tutor'): ?>
-                        <a href="create.php" class="create-ticket-btn" title="Créer un ticket">
+                        <a href="create.php" style="background-color: <?= ($bannerColor) ?>;" class="create-ticket-btn" title="Créer un ticket" >
                             <i class="fa-solid fa-plus"></i> Nouveau
                         </a>
                     <?php endif; ?>
                 </div>
 
-                <form method="GET" action="ticket.php" class="filter-bar">
-                    <div class="filter-group">
+                <form method="GET" action="ticket.php" style="border-color: <?= ($bannerColor) ?>;" class="filter-bar">
+                    <div class="filter-group" >
                         <label class="filter-label">Priorité</label>
-                        <select name="priority" class="filter-select">
+                        <select name="priority" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
                             <option value="">Toutes</option>
                             <option value="Basse" <?php echo $f_priority == 'Basse' ? 'selected' : ''; ?>>Basse</option>
                             <option value="Moyenne" <?php echo $f_priority == 'Moyenne' ? 'selected' : ''; ?>>Moyenne</option>
@@ -119,7 +119,7 @@ if ($active_ticket_id) {
 
                     <div class="filter-group">
                         <label class="filter-label">Statut</label>
-                        <select name="status" class="filter-select">
+                        <select name="status" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
                             <option value="">Tous</option>
                             <option value="Ouvert" <?php echo $f_status == 'Ouvert' ? 'selected' : ''; ?>>Ouvert</option>
                             <option value="En cours" <?php echo $f_status == 'En cours' ? 'selected' : ''; ?>>En cours</option>
@@ -129,7 +129,7 @@ if ($active_ticket_id) {
 
                     <div class="filter-group">
                         <label class="filter-label">Catégorie</label>
-                        <select name="category" class="filter-select">
+                        <select name="category" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
                             <option value="">Toutes</option>
                             <option value="CM" <?php echo $f_category == 'CM' ? 'selected' : ''; ?>>CM</option>
                             <option value="TD" <?php echo $f_category == 'TD' ? 'selected' : ''; ?>>TD</option>
@@ -138,7 +138,7 @@ if ($active_ticket_id) {
                     </div>
 
                     <div class="filter-actions">
-                        <button type="submit" class="btn-filter" title="Filtrer">
+                        <button type="submit" class="btn-filter" title="Filtrer" style="background-color: <?= ($bannerColor) ?>;">
                             <i class="fa-solid fa-filter"></i>
                         </button>
                         <a href="ticket.php" class="btn-reset" title="Réinitialiser">

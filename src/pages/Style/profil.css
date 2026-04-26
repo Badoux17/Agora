@@ -1,4 +1,7 @@
 /* Réinitialisation des marges par défaut */
+
+
+
 * {
     margin: 0;
     padding: 0;
@@ -251,9 +254,10 @@ h1 {
     width: 60px; height: 60px; background-color: #555; border-radius: 50%;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
     border: 2px solid #777; transition: all 0.2s ease;
+
 }
 .avatar-item input[type="radio"]:checked + .avatar-circle {
-    background-color: #407516; border-color: #5ea80a;
+    background-color: var(--couleur-dynamique); border-color: var(--couleur-dynamique);
 }
 
 /* Prévisualisation (Droite du gros bloc) */
@@ -541,7 +545,6 @@ h1 {
 .lang-row input[type="radio"] {
     display: none;
 }
-
 .lang-checkbox {
     width: 38px;
     height: 38px;
@@ -578,8 +581,8 @@ h1 {
 }
 
 .lang-row input[type="radio"]:checked ~ .lang-checkbox {
-    background-color: #3C6F06;
-    border-color: #4a8a08;
+    background-color: var(--couleur-dynamique);
+    border-color: var(--couleur-dynamique);
 }
 
 .lang-row input[type="radio"]:checked ~ .lang-checkbox .check-icon {
@@ -598,7 +601,7 @@ h1 {
 }
 
 .lang-row input[type="radio"]:checked:hover ~ .lang-checkbox {
-    background-color: #458007;
+    background-color: var(--couleur-dynamique);
 }
 
 .stats-wrapper {

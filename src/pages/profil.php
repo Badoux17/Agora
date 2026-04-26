@@ -72,6 +72,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
     <title>Home</title>
     <link rel="stylesheet" href="Style/profil.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
 </head>
 <body>
 
@@ -222,24 +223,12 @@ $avgWaitTime = get_user_avg_response_time($userId);
                     <label class="picker-label">Couleur de bannière</label>
 
                     <div class="picker-panel">
+                        <div id="iro-picker"></div>
 
-                        <div class="sl-map" style="background-color: #4A8505;">
-                            <div class="sl-map-white"></div>
-                            <div class="sl-map-black"></div>
-
-                            <div class="sl-cursor"></div>
-                        </div>
-
-                        <div class="hue-slider">
-                            <div class="hue-cursor"></div>
-                        </div>
-
-                        <div class="color-result" style="background-color: #3C6F06;">
+                        <div class="color-result" id="color-result-box">
                             <span class="hex-value">#3C6F06</span>
-
-                            <input type="color" id="hidden_color_input" name="banner_color" value="#3c6f06">
+                            <input type="hidden" id="hidden_color_input" name="banner_color" value="#3C6F06">
                         </div>
-
                     </div>
                 </div>
 
@@ -532,6 +521,45 @@ $avgWaitTime = get_user_avg_response_time($userId);
             });
         }
 
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const hiddenInput = document.getElementById('hidden_color_input');
+        const hexText = document.querySelector('.hex-value');
+        const resultBox = document.getElementById('color-result-box');
+        const liveBanner = document.querySelector('.preview-banner-h'); // Твоя превью-бреннер справа
+
+        // Инициализация iro.js
+        const colorPicker = new iro.ColorPicker("#iro-picker", {
+            width: 250,
+            color: "<?= $bannerColor ?? '#3C6F06' ?>", // Берем начальный цвет из PHP
+            layout: [
+                {
+                    component: iro.ui.Box, // Квадрат выбора насыщености
+                },
+                {
+                    component: iro.ui.Slider,
+                    options: { sliderType: 'hue' } // Слайдер оттенка
+                }
+            ]
+        });
+
+        // Когда пользователь меняет цвет в палитре
+        colorPicker.on('color:change', function(color) {
+            const hex = color.hexString.toUpperCase();
+
+            // 1. Обновляем скрытый инпут для PHP
+            hiddenInput.value = hex;
+
+            // 2. Обновляем текст и фон в блоке результата
+            hexText.textContent = hex;
+            resultBox.style.backgroundColor = hex;
+
+            // 3. Обновляем ЖИВОЕ ПРЕВЬЮ (банер справа)
+            if (liveBanner) {
+                liveBanner.style.backgroundColor = hex;
+            }
+        });
     });
 </script>
 </body>

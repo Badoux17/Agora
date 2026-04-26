@@ -29,3 +29,32 @@ function get_filtered_tickets($user_id, $priority = null, $status = null, $categ
 
     return $stmt->fetchAll();
 }
+
+function get_filtered_public_tickets($priority = null, $status = null, $category = null) {
+    global $pdo;
+
+    $sql = "SELECT * FROM tickets WHERE visibility = 1";
+    $params = [];
+
+    if ($priority) {
+        $sql .= " AND priority = :priority";
+        $params[':priority'] = $priority;
+    }
+
+    if ($status) {
+        $sql .= " AND status = :status";
+        $params[':status'] = $status;
+    }
+
+    if ($category) {
+        $sql .= " AND category = :category";
+        $params[':category'] = $category;
+    }
+
+    $sql .= " ORDER BY created_at DESC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+
+    return $stmt->fetchAll();
+}

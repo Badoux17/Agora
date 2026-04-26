@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../api/auth_api.php';
 require_once __DIR__ . '/../api/ticket_api.php';
 require_once __DIR__ . '/../api/comment_api.php';
+require_once __DIR__ . '/../api/filter_api.php';
 require_once __DIR__ . '/../../lib/Parsedown.php';
 
 require_auth();
@@ -13,7 +14,11 @@ $user_id = $_SESSION['user_id'];
 $user_login = $_SESSION['user_login'] ?? 'Utilisateur';
 $user_initials = strtoupper(substr($user_login, 0, 2));
 
-$tickets = get_public_tickets();
+$f_priority = $_GET['priority'] ?? null;
+$f_status = $_GET['status'] ?? null;
+$f_category = $_GET['category'] ?? null;
+
+$tickets = get_filtered_public_tickets($f_priority, $f_status, $f_category);
 
 $active_ticket_id = isset($_GET['id']) ? (int)$_GET['id'] : (!empty($tickets) ? $tickets[0]['id'] : null);
 $active_ticket = null;
@@ -53,6 +58,47 @@ if ($active_ticket_id) {
                 <div class="panel-header">
                     <h2 class="panel-title">Forum Public</h2>
                 </div>
+
+                <form method="GET" action="forum.php" class="filter-bar">
+                    <div class="filter-group">
+                        <label class="filter-label">Priorité</label>
+                        <select name="priority" class="filter-select">
+                            <option value="">Toutes</option>
+                            <option value="Basse" <?php echo $f_priority == 'Basse' ? 'selected' : ''; ?>>Basse</option>
+                            <option value="Moyenne" <?php echo $f_priority == 'Moyenne' ? 'selected' : ''; ?>>Moyenne</option>
+                            <option value="Haute" <?php echo $f_priority == 'Haute' ? 'selected' : ''; ?>>Haute</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Statut</label>
+                        <select name="status" class="filter-select">
+                            <option value="">Tous</option>
+                            <option value="Ouvert" <?php echo $f_status == 'Ouvert' ? 'selected' : ''; ?>>Ouvert</option>
+                            <option value="En cours" <?php echo $f_status == 'En cours' ? 'selected' : ''; ?>>En cours</option>
+                            <option value="Résolu" <?php echo $f_status == 'Résolu' ? 'selected' : ''; ?>>Résolu</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Catégorie</label>
+                        <select name="category" class="filter-select">
+                            <option value="">Toutes</option>
+                            <option value="Cours" <?php echo $f_category == 'Cours' ? 'selected' : ''; ?>>Cours</option>
+                            <option value="TD" <?php echo $f_category == 'TD' ? 'selected' : ''; ?>>TD</option>
+                            <option value="TP" <?php echo $f_category == 'TP' ? 'selected' : ''; ?>>TP</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter" title="Filtrer">
+                            <i class="fa-solid fa-filter"></i>
+                        </button>
+                        <a href="forum.php" class="btn-reset" title="Réinitialiser">
+                            <i class="fa-solid fa-xmark"></i>
+                        </a>
+                    </div>
+                </form>
 
                 <div class="ticket-cards-container">
                     <?php if (empty($tickets)): ?>

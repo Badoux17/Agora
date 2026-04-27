@@ -77,7 +77,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
 <body>
 
 <div class="main-container">
-    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">
+    <header class="navbar" style="background-color: <?=htmlspecialchars($bannerColor) ?>;">
 
         <div class="logo-container">
             <div class="logo-circle">
@@ -233,7 +233,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" style="background-color: <?= ($bannerColor) ?>;" class="btn-save"><?= $lang['profile_save_btn'] ?></button>
+                    <button type="submit" style="background-color: <?=htmlspecialchars($bannerColor) ?>;" class="btn-save"><?= $lang['profile_save_btn'] ?></button>
                 </div>
 
             </form>
@@ -397,24 +397,14 @@ $avgWaitTime = get_user_avg_response_time($userId);
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        // 1. On récupère les éléments de ton color picker personnalisé
-        const colorInput = document.getElementById('hidden_color_input'); // L'input caché cliquable
-        const slMap = document.querySelector('.sl-map');                  // Le grand carré à gauche
-        const colorResult = document.querySelector('.color-result');      // Le bloc résultat à droite
-        const hexText = document.querySelector('.hex-value');             // Le texte du code couleur
-
-        // 2. On écoute chaque modification en temps réel
+        const colorInput = document.getElementById('hidden_color_input');
+        const slMap = document.querySelector('.sl-map');
+        const colorResult = document.querySelector('.color-result');
+        const hexText = document.querySelector('.hex-value');
         colorInput.addEventListener('input', (e) => {
-            // On récupère la couleur choisie (au format hexa, ex: "#ff0000")
             const selectedColor = e.target.value;
-
-            // Étape A : Mettre à jour le grand carré de gauche
             slMap.style.backgroundColor = selectedColor;
-
-            // Étape B : Mettre à jour le bloc de droite
             colorResult.style.backgroundColor = selectedColor;
-
-            // Étape C : Mettre à jour le texte (et on le met en majuscules pour faire propre)
             hexText.textContent = selectedColor.toUpperCase();
         });
     });
@@ -428,38 +418,24 @@ $avgWaitTime = get_user_avg_response_time($userId);
         const colorResult = document.querySelector('.color-result');
         const hexText = document.querySelector('.hex-value');
 
-        // ==========================================
-        // 2. SÉLECTION DES ÉLÉMENTS DE DROITE (Prévisualisation)
-        // ==========================================
         const liveName = document.querySelector('.preview-info-h h2');
         const liveBanner = document.querySelector('.preview-banner-h');
         const liveAvatar = document.querySelector('.preview-avatar-h');
 
-        // ==========================================
-        // 3. LA MAGIE DU DIRECT (Les écouteurs d'événements)
-        // ==========================================
-
-        // A. Changement du nom en direct
         if(inputName && liveName) {
             inputName.addEventListener('input', (e) => {
-                // Si le champ est vide, on met un texte par défaut
                 liveName.textContent = e.target.value || 'Nom inconnu';
             });
         }
 
-        // B. Changement de l'avatar en direct
         radioAvatars.forEach(radio => {
             radio.addEventListener('change', (e) => {
                 if(e.target.checked) {
-                    // On va chercher le SVG qui est stocké juste après le bouton radio
                     const svgContent = e.target.nextElementSibling.innerHTML;
-                    // On l'injecte dans le cercle de prévisualisation à droite
                     liveAvatar.innerHTML = svgContent;
                 }
             });
         });
-
-        // C. Changement de la couleur en direct
         if(colorInput && liveBanner) {
             colorInput.addEventListener('input', (e) => {
                 const selectedColor = e.target.value;
@@ -473,11 +449,6 @@ $avgWaitTime = get_user_avg_response_time($userId);
                 if(hexText) hexText.textContent = selectedColor.toUpperCase();
             });
         }
-
-        // ==========================================
-        // 4. INITIALISATION AU CHARGEMENT DE LA PAGE
-        // ==========================================
-        // Pour que le 1er avatar apparaisse à droite dès qu'on arrive sur la page
         const checkedAvatar = document.querySelector('input[name="selected_avatar"]:checked');
         if(checkedAvatar && liveAvatar) {
             liveAvatar.innerHTML = checkedAvatar.nextElementSibling.innerHTML;
@@ -522,35 +493,30 @@ $avgWaitTime = get_user_avg_response_time($userId);
         const hiddenInput = document.getElementById('hidden_color_input');
         const hexText = document.querySelector('.hex-value');
         const resultBox = document.getElementById('color-result-box');
-        const liveBanner = document.querySelector('.preview-banner-h'); // Твоя превью-бреннер справа
+        const liveBanner = document.querySelector('.preview-banner-h');
 
-        // Инициализация iro.js
         const colorPicker = new iro.ColorPicker("#iro-picker", {
             width: 250,
-            color: "<?= $bannerColor ?>", // Берем начальный цвет из PHP
+            color: "<?=htmlspecialchars($bannerColor) ?>",
             layout: [
                 {
-                    component: iro.ui.Box, // Квадрат выбора насыщености
+                    component: iro.ui.Box,
                 },
                 {
                     component: iro.ui.Slider,
-                    options: { sliderType: 'hue' } // Слайдер оттенка
+                    options: { sliderType: 'hue' }
                 }
             ]
         });
 
-        // Когда пользователь меняет цвет в палитре
+
         colorPicker.on('color:change', function(color) {
             const hex = color.hexString.toUpperCase();
 
-            // 1. Обновляем скрытый инпут для PHP
             hiddenInput.value = hex;
-
-            // 2. Обновляем текст и фон в блоке результата
             hexText.textContent = hex;
             resultBox.style.backgroundColor = hex;
 
-            // 3. Обновляем ЖИВОЕ ПРЕВЬЮ (банер справа)
             if (liveBanner) {
                 liveBanner.style.backgroundColor = hex;
             }

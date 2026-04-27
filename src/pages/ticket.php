@@ -12,15 +12,12 @@ global $pdo,$lang;
 require_auth();
 $parsedown = new Parsedown();
 $parsedown->setSafeMode(true);
-
-// On indique qu'on est sur la page ticket pour la barre de navigation
 $page_en_cours = 'ticket';
 
 $user_id = $_SESSION['user_id'];
 $user_login = $_SESSION['user_login'] ?? 'Utilisateur';
 $user_initials = strtoupper(substr($user_login, 0, 2));
 
-// 3. Récupération des tickets avec filtres
 $f_priority = $_GET['priority'] ?? null;
 $f_status = $_GET['status'] ?? null;
 $f_category = $_GET['category'] ?? null;
@@ -30,7 +27,6 @@ if($_SESSION['user_role'] === 'tutor') {
 }
 else $tickets = get_filtered_tickets($user_id, $f_priority, $f_status, $f_category);
 
-// Récupération de l'avatar personnalisé de l'utilisateur
 $stmt = $pdo->prepare("SELECT picture, color_banner FROM users WHERE id = :id");
 $stmt->execute([':id' => $user_id]);
 $userData = $stmt->fetch();
@@ -60,7 +56,7 @@ if ($active_ticket_id) {
 <body>
 
 <div class="main-container">
-    <header class="navbar" style="background-color: <?= ($bannerColor) ?>;">
+    <header class="navbar" style="background-color: <?= htmlspecialchars($bannerColor) ?>;">
         <div class="logo-container">
             <div class="logo-circle">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#383838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-20deg); width: 28px; height: 28px;">
@@ -97,20 +93,20 @@ if ($active_ticket_id) {
     <main class="content-area">
         <div class="ticket-layout">
 
-            <div class="ticket-list-panel">
+            <div class="ticket-list-panel" style="border-color: <?= htmlspecialchars($bannerColor) ?>;">
                 <div class="panel-header">
                     <h2 class="panel-title"><?= $lang['my_tickets'] ?></h2>
                     <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] !== 'tutor'): ?>
-                        <a href="create.php" style="background-color: <?= ($bannerColor) ?>;" class="create-ticket-btn" title="Créer un ticket" >
+                        <a href="create.php" style="background-color: <?= htmlspecialchars($bannerColor) ?>;" class="create-ticket-btn" title="Créer un ticket" >
                             <i class="fa-solid fa-plus"></i> <?= $lang['btn_new'] ?>
                         </a>
                     <?php endif; ?>
                 </div>
 
-                <form method="GET" action="ticket.php" style="border-color: <?= ($bannerColor) ?>;" class="filter-bar">
+                <form method="GET" action="ticket.php" style="border-color: <?= htmlspecialchars($bannerColor) ?>;" class="filter-bar">
                     <div class="filter-group" >
                         <label class="filter-label"><?= $lang['filter_priority'] ?></label>
-                        <select name="priority" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
+                        <select name="priority" class="filter-select" style="border-color: <?= htmlspecialchars($bannerColor) ?>;">
                             <option value=""><?= $lang['all_m'] ?></option>
                             <option value="Basse" <?php echo $f_priority == 'Basse' ? 'selected' : ''; ?>><?= $lang['prio_low'] ?></option>
                             <option value="Moyenne" <?php echo $f_priority == 'Moyenne' ? 'selected' : ''; ?>><?= $lang['prio_medium'] ?></option>
@@ -120,7 +116,7 @@ if ($active_ticket_id) {
 
                     <div class="filter-group">
                         <label class="filter-label"><?= $lang['filter_status'] ?></label>
-                        <select name="status" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
+                        <select name="status" class="filter-select" style="border-color: <?= htmlspecialchars($bannerColor) ?>;">
                             <option value=""><?= $lang['all_f'] ?></option>
                             <option value="Ouvert" <?php echo $f_status == 'Ouvert' ? 'selected' : ''; ?>><?= $lang['status_open'] ?></option>
                             <option value="En cours" <?php echo $f_status == 'En cours' ? 'selected' : ''; ?>><?= $lang['status_inprogress'] ?></option>
@@ -130,7 +126,7 @@ if ($active_ticket_id) {
 
                     <div class="filter-group">
                         <label class="filter-label"><?= $lang['filter_category'] ?></label>
-                        <select name="category" class="filter-select" style="border-color: <?= ($bannerColor) ?>;">
+                        <select name="category" class="filter-select" style="border-color: <?= htmlspecialchars($bannerColor) ?>;">
                             <option value=""><?= $lang['all_m'] ?></option>
                             <option value="CM" <?php echo $f_category == 'CM' ? 'selected' : ''; ?>>CM</option>
                             <option value="TD" <?php echo $f_category == 'TD' ? 'selected' : ''; ?>>TD</option>
@@ -139,7 +135,7 @@ if ($active_ticket_id) {
                     </div>
 
                     <div class="filter-actions">
-                        <button type="submit" class="btn-filter" title="Filtrer" style="background-color: <?= ($bannerColor) ?>;">
+                        <button type="submit" class="btn-filter" title="Filtrer" style="background-color: <?= htmlspecialchars($bannerColor) ?>;">
                             <i class="fa-solid fa-filter"></i>
                         </button>
                         <a href="ticket.php" class="btn-reset" title="Réinitialiser">
@@ -174,7 +170,7 @@ if ($active_ticket_id) {
                 </div>
             </div>
 
-            <div class="ticket-chat-panel">
+            <div class="ticket-chat-panel" style="border-color: <?= htmlspecialchars($bannerColor) ?>;">
                 <?php if ($active_ticket): ?>
                     <?php
                     $active_status = $active_ticket['status'] ?? 'En attente';
@@ -211,9 +207,9 @@ if ($active_ticket_id) {
                         $userData = $stmt->fetch();
                         $avatarMess = (int)($userData['picture'] ?? 0);
                         $bannerColorMess = $userData['color_banner'];?>
-                        <div class="chat-message <?= $is_my_ticket ? 'outgoing' : 'incoming' ?> description-message">
+                        <div class="chat-message  <?= $is_my_ticket ? 'outgoing' : 'incoming' ?> description-message">
                             <?php if (!$is_my_ticket): ?>
-                                <div class="chat-avatar green-avatar" style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
+                                <div class="chat-avatar green-avatar" style="background-color: <?= htmlspecialchars($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
                             <?php endif; ?>
 
                             <div class="chat-bubble">
@@ -229,7 +225,7 @@ if ($active_ticket_id) {
                             </div>
 
                             <?php if ($is_my_ticket): ?>
-                                <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarId) ?></div>
+                                <div class="chat-avatar image-avatar" style="background-color: <?= htmlspecialchars($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarId) ?></div>
                             <?php endif; ?>
                         </div>
 
@@ -245,14 +241,14 @@ if ($active_ticket_id) {
                                 ?>
                                 <div class="chat-message <?= $c_msg_class ?>">
                                     <?php if (!$is_my_comment): ?>
-                                        <div class="chat-avatar green-avatar" style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
+                                        <div class="chat-avatar green-avatar" style="background-color: <?= htmlspecialchars($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
                                     <?php endif; ?>
                                     <div class="chat-bubble">
                                         <p><?= nl2br(htmlspecialchars($comment['content'])) ?></p>
                                         <span class="msg-time"><?= date('H:i', strtotime($comment['created_at'])) ?></span>
                                     </div>
                                     <?php if ($is_my_comment): ?>
-                                        <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColorMess) ?>;"><?= getAvatarSvg($avatarMess) ?></div>
+                                        <div class="chat-avatar image-avatar" style="background-color: <?= htmlspecialchars($bannerColorMess) ?>;"><?= getAvatarSvg($avatarMess) ?></div>
                                     <?php endif; ?>
                                 </div>
                             <?php endif; ?>
@@ -266,7 +262,7 @@ if ($active_ticket_id) {
                                 <input type="hidden" name="ticket_id" value="<?= $active_ticket['id'] ?>">
                                 <input type="hidden" name="source" value="ticket">
 
-                                <div class="chat-avatar image-avatar" style="background-color: <?= ($bannerColor) ?>;"> <?= getAvatarSvg($avatarId) ?></div>
+                                <div class="chat-avatar image-avatar" style="background-color: <?= htmlspecialchars($bannerColor) ?>;"> <?= getAvatarSvg($avatarId) ?></div>
                                 <input type="text" name="content" placeholder="Réponse privée..." required class="chat-input">
                                 <button type="submit" class="chat-submit-btn">
                                     <i class="fa-solid fa-paper-plane"></i>
@@ -294,7 +290,7 @@ if ($active_ticket_id) {
                                 $bannerColorMess = $userData['color_banner'];
                                 ?>
                                 <div class="forum-post reply-post">
-                                    <div class="chat-avatar forum-avatar"style="background-color: <?= ($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
+                                    <div class="chat-avatar forum-avatar"style="background-color: <?= htmlspecialchars($bannerColorMess) ?>;"> <?= getAvatarSvg($avatarMess) ?></div>
                                     <div class="forum-bubble forum-bubble-style">
                                         <div class="post-header"><strong><?= htmlspecialchars($comment['author_name']) ?></strong> a répondu via le forum :</div>
                                         <p><?= nl2br(htmlspecialchars(substr($comment['content'], 7))) ?></p>

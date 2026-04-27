@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['selected_language']))
     $newLang = $_POST['selected_language'];
     $userId = $_SESSION['user_id'];
 
-    $allowedLangs = ['fr', 'en', 'es'];
+    $allowedLangs = ['fr', 'en', 'es','ru','ge'];
 
     if (in_array($newLang, $allowedLangs)) {
         try {
@@ -364,6 +364,34 @@ $avgWaitTime = get_user_avg_response_time($userId);
                         <div class="lang-label-box">
                             <span class="flag">🇪🇸</span>
                             <span><?= $lang['lang_spanish'] ?></span>
+                        </div>
+                    </label>
+
+                    <label class="lang-row" >
+                        <input type="radio" name="selected_language" value="ge"  <?= $userLang === 'ge' ? 'checked' : '' ?>>
+                        <div class="lang-checkbox" style="--couleur-dynamique: <?= htmlspecialchars($bannerColor) ?>;" >
+                            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l3 3 5-5"></path>
+                            </svg>
+                        </div>
+                        <div class="lang-label-box">
+                            <span class="flag">🇩🇪</span>
+                            <span><?= $lang['lang_ge'] ?></span>
+                        </div>
+                    </label>
+
+                    <label class="lang-row" >
+                        <input type="radio" name="selected_language" value="ru"  <?= $userLang === 'ru' ? 'checked' : '' ?>>
+                        <div class="lang-checkbox" style="--couleur-dynamique: <?= htmlspecialchars($bannerColor) ?>;" >
+                            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l3 3 5-5"></path>
+                            </svg>
+                        </div>
+                        <div class="lang-label-box">
+                            <span class="flag">🇷🇺</span>
+                            <span><?= $lang['lang_ru'] ?></span>
                         </div>
                     </label>
 

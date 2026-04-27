@@ -111,7 +111,7 @@ $tutors = get_tutors();
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label><?= $lang['ticket_category'] ?>$</label>
+                            <label><?= $lang['ticket_category'] ?></label>
                             <select name="category">
                                 <option value="CM">CM</option>
                                 <option value="TD">TD</option>
@@ -130,7 +130,7 @@ $tutors = get_tutors();
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label><?= $lang['ticket_visibility'] ?>Visibilité</label>
+                            <label><?= $lang['ticket_visibility'] ?></label>
                             <select name="visibility">
                                 <option value="1"><?= $lang['ticket_vis_public'] ?></option>
                                 <option value="0"><?= $lang['profile_avatar'] ?></option>

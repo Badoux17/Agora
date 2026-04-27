@@ -81,7 +81,7 @@ if ($active_ticket_id) {
     <main class="content-area">
         <div class="ticket-layout">
 
-            <div class="ticket-list-panel">
+            <div class="ticket-list-panel" style="border-color: <?= htmlspecialchars($bannerColor) ?>;">
                 <div class="panel-header">
                     <h2 class="panel-title"><?= $lang['forum_public_title'] ?></h2>
                 </div>
@@ -152,7 +152,7 @@ if ($active_ticket_id) {
                 </div>
             </div>
 
-            <div class="ticket-chat-panel">
+            <div class="ticket-chat-panel" style="border-color: <?= htmlspecialchars($bannerColor) ?>;">
                 <?php if ($active_ticket): ?>
                     <?php
                     $active_status = $active_ticket['status'] ?? 'En attente';

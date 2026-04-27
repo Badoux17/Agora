@@ -1,6 +1,4 @@
-/* --- Ajouts pour la page d'inscription --- */
 
-/* Style pour la liste déroulante (select) */
 .input-group select {
     width: 100%;
     padding: 15px;
@@ -17,7 +15,6 @@
     box-shadow: 0 0 0 2px rgba(58, 105, 25, 0.2);
 }
 
-/* Style pour le message de succès (vert) */
 .success-msg {
     color: #155724;
     background-color: #d4edda;

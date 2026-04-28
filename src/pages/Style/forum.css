@@ -1,30 +1,25 @@
 @import url('ticket.css');
 
 @font-face {
-    font-family: 'Satoshi_black'; /* Le nom que tu choisis pour l'utiliser plus tard */
+    font-family: 'Satoshi_black';
     src: url('Satoshi-Black.otf') format('opentype');
-    font-weight: normal; /* Le poids par défaut */
-    font-style: normal;  /* Le style par défaut */
+    font-weight: normal;
+    font-style: normal;
 }
 
 @font-face {
-    font-family: 'Satoshi_light'; /* Le nom que tu choisis pour l'utiliser plus tard */
+    font-family: 'Satoshi_light';
     src: url('Satoshi-Light.otf') format('opentype');
-    font-weight: normal; /* Le poids par défaut */
-    font-style: normal;  /* Le style par défaut */
+    font-weight: normal;
+    font-style: normal;
 }
-/* =========================================
-   ESPACEMENT ET POSITIONNEMENT DU FLUX
-   ========================================= */
+
 .forum-feed {
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
-/* =========================================
-   BARRE DE RÉPONSE EXACTE
-   ========================================= */
 .forum-reply-container {
     background-color: #2b2b2b ;
     border: 1px dashed #666 ;
@@ -35,11 +30,10 @@
 
 .logo-container {
     display: flex;
-    align-items: center; /* Aligne le cercle et les textes verticalement au centre */
-    gap: 15px; /* L'écart entre le cercle blanc et le texte */
+    align-items: center;
+    gap: 15px;
 }
 
-/* --- LE CERCLE BLANC --- */
 .logo-circle {
     width: 55px;
     height: 55px;
@@ -48,15 +42,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Petite ombre légère pour détacher le cercle */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-/* --- LES TEXTES --- */
 .logo-text {
     display: flex;
-    flex-direction: column; /* Place "AGORA" au-dessus de "Ticket solution" */
+    flex-direction: column;
     justify-content: center;
-    font-family: 'Satoshi_black', sans-serif; /* Ta police importée */
+    font-family: 'Satoshi_black', sans-serif;
 }
 
 .logo-text h1 {
@@ -64,8 +57,8 @@
     color: #ffffff;
     font-size: 2.2rem;
     font-weight: bold;
-    letter-spacing: 1px; /* Espacement subtil entre les lettres */
-    line-height: 0.9; /* Rapproche le titre du sous-titre */
+    letter-spacing: 1px;
+    line-height: 0.9;
 }
 
 .logo-text p {
@@ -77,5 +70,5 @@
 }
 
 .police_text {
-    font-family: 'Satoshi_light', sans-serif; /* Ta police importée */
+    font-family: 'Satoshi_light', sans-serif;
 }

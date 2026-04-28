@@ -467,11 +467,7 @@ $avgWaitTime = get_user_avg_response_time($userId);
         if(colorInput && liveBanner) {
             colorInput.addEventListener('input', (e) => {
                 const selectedColor = e.target.value;
-
-                // Met à jour la bannière de droite
                 liveBanner.style.backgroundColor = selectedColor;
-
-                // Met à jour ton color picker personnalisé à gauche
                 if(slMap) slMap.style.backgroundColor = selectedColor;
                 if(colorResult) colorResult.style.backgroundColor = selectedColor;
                 if(hexText) hexText.textContent = selectedColor.toUpperCase();
@@ -536,8 +532,6 @@ $avgWaitTime = get_user_avg_response_time($userId);
                 }
             ]
         });
-
-
         colorPicker.on('color:change', function(color) {
             const hex = color.hexString.toUpperCase();
 

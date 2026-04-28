@@ -1,13 +1,3 @@
-/* =========================================
-   1. BASES ET STRUCTURE GLOBALE
-   ========================================= */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* --- Importation des polices --- */
 @font-face {
     font-family: 'Satoshi_black';
     src: url('Satoshi-Black.otf') format('opentype');
@@ -20,6 +10,12 @@
     src: url('Satoshi-Light.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
@@ -35,9 +31,6 @@ body {
     flex-direction: column;
 }
 
-/* =========================================
-   2. BARRE DE NAVIGATION ET LOGO
-   ========================================= */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -54,7 +47,6 @@ body {
     color: #333;
 }
 
-/* --- Bloc Logo personnalisé --- */
 .logo-container {
     display: flex;
     align-items: center;
@@ -100,7 +92,6 @@ body {
     font-family: 'Satoshi_light', sans-serif;
 }
 
-/* --- Liens de navigation --- */
 .nav-oval {
     border: 2px solid #333;
     padding: 20px 100px;
@@ -146,9 +137,6 @@ body {
 .nav-oval a:hover i, .nav-oval a.active i, .user-link.active i, .user-link:hover i { color: #ffffff; }
 .user-link.active, .user-link:hover { background-color: #333; transform: scale(1.05); }
 
-/* =========================================
-   3. PANNEAUX (GAUCHE / DROITE)
-   ========================================= */
 .content-area {
     padding: 40px;
     display: flex;
@@ -176,10 +164,6 @@ body {
 .ticket-list-panel { flex: 1.2; overflow-y: auto; }
 .ticket-chat-panel { flex: 1.8; overflow-y: auto; }
 
-/* =========================================
-   4. LISTE DES TICKETS & FILTRES (PANNEAU GAUCHE)
-   ========================================= */
-/* --- Barre de filtres --- */
 .filter-bar {
     display: flex;
     gap: 15px;
@@ -239,8 +223,6 @@ body {
 }
 
 .btn-reset:hover { background-color: #444444; }
-
-/* --- Entête et liste des tickets --- */
 .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .panel-title { font-size: 16px; color: #fff; }
 
@@ -279,7 +261,6 @@ body {
 .t-date { white-space: nowrap; }
 .t-author { width: 80px; }
 
-/* --- Badges --- */
 .t-badge {
     padding: 4px 12px;
     border-radius: 4px;
@@ -296,9 +277,6 @@ body {
 .badge-unassigned { color: #ccc; border-color: #666; background-color: rgba(255, 255, 255, 0.1); }
 .badge-visibility { min-width: 40px; padding: 4px 8px; color: #eee; border-color: #777; }
 
-/* =========================================
-   5. HEADER DU CHAT (PANNEAU DROITE)
-   ========================================= */
 .chat-header {
     display: flex;
     justify-content: space-between;
@@ -309,13 +287,9 @@ body {
 }
 .chat-header h3 { font-size: 15px; font-weight: normal; color: #eee; }
 .ticket-meta { display: flex; align-items: center; }
-
 .empty-chat-header { justify-content: center; border: none; margin-top: 50px; }
 .empty-chat-header h3 { color: #aaa; text-align: center; }
 
-/* =========================================
-   6. ZONE DE MESSAGES (BULLES PRIVÉES)
-   ========================================= */
 .chat-history {
     display: flex;
     flex-direction: column;
@@ -338,15 +312,9 @@ body {
 }
 .incoming .chat-bubble { background-color: #dcdcdc; }
 .outgoing .chat-bubble { background-color: #ffffff; }
-
 .chat-message.description-message { max-width: 100%; width: 100%; }
 .chat-message.description-message .chat-bubble { flex-grow: 1; }
-
 .msg-time { display: block; text-align: right; font-size: 10px; color: #666; margin-top: 5px; }
-
-/* =========================================
-   7. ZONE FORUM (BLOCS PUBLICS)
-   ========================================= */
 .comments-list { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
 .forum-post { display: flex; gap: 15px; align-items: flex-start; width: 100%; }
 
@@ -361,13 +329,9 @@ body {
     border: 1px solid #555;
 }
 .forum-bubble-style { border-left: 4px solid #3b821e; background-color: #2b4021; }
-
 .post-header { font-size: 12px; color: #aaa; margin-bottom: 8px; border-bottom: 1px solid #555; padding-bottom: 5px; }
 .post-header strong { color: #fff; font-size: 13px; }
 
-/* =========================================
-   8. BARRE DE RÉPONSE & ACTIONS
-   ========================================= */
 .chat-reply-form {
     display: flex;
     gap: 10px;
@@ -398,13 +362,9 @@ body {
     transition: background 0.2s;
 }
 .chat-submit-btn:hover { background: #3b821e; }
-
 .resolve-form { margin-top: 15px; text-align: right; }
 .resolve-btn { cursor: pointer; border: none; padding: 10px 20px; font-weight: bold; font-size: 14px; }
 
-/* =========================================
-   9. AVATARS
-   ========================================= */
 .chat-avatar {
     width: 40px;
     height: 40px;
@@ -417,12 +377,8 @@ body {
     color: white;
 }
 .green-avatar { background-color: #3b821e; }
-.image-avatar { background-color: #1a2b4c; } /* Gardé du premier fichier */
+.image-avatar { background-color: #1a2b4c; }
 .forum-avatar { background-color: #3b821e; }
-
-/* =========================================
-   10. DESCRIPTION MARKDOWN
-   ========================================= */
 .ticket-desc-title { font-size: 1.2rem; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
 .markdown-content { word-wrap: break-word; line-height: 1.6; }
 .markdown-content ul, .markdown-content ol { margin-left: 20px; margin-bottom: 15px; }

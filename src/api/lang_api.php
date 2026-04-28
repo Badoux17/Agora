@@ -61,6 +61,7 @@ $translations = [
         'ticket_priority' => 'Priorité',
         'ticket_visibility' => 'Visibilité',
         'ticket_vis_public' => 'Public (Visible par tous)',
+        'ticket_vis_private' => 'Prive (Visible par tous)',
         'ticket_assign_tutor' => 'Assigner à un tuteur (Optionnel)',
         'ticket_tutor_placeholder' => 'Tapez le nom d\'un tuteur...',
         'ticket_description' => 'Description',

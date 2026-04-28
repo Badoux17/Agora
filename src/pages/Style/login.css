@@ -1,34 +1,50 @@
-/* --- Reset de base --- */
+@media (max-width: 768px) {
+    .split-container {
+        flex-direction: column-reverse;
+    }
+
+    .left-panel, .right-panel {
+        flex: 1;
+        width: 100%;
+    }
+
+    .right-panel {
+        flex: 0 0 30%;
+    }
+
+    .brand-logo {
+        font-size: 60px;
+    }
+}
+
+@font-face {
+    font-family: 'Satoshi_light';
+    src: url('Satoshi-Light.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif; /* Police moderne pour s'approcher de l'image */
-}
-
-@font-face {
-    font-family: 'Satoshi_light'; /* Le nom que tu choisis pour l'utiliser plus tard */
-    src: url('Satoshi-Light.otf') format('opentype');
-    font-weight: normal; /* Le poids par défaut */
-    font-style: normal;  /* Le style par défaut */
+    font-family: 'Poppins', sans-serif;
 }
 
 body, html {
     height: 100%;
     width: 100%;
-    overflow: hidden; /* Empêche le scroll */
+    overflow: hidden;
 }
 
-/* --- Layout Principal (Écran scindé) --- */
 .split-container {
     display: flex;
     height: 100vh;
     width: 100vw;
 }
 
-/* --- Panneau Gauche (Blanc) --- */
 .left-panel {
-    flex: 0 0 40%; /* Prend 40% de la largeur */
+    flex: 0 0 40%;
     background-color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -36,25 +52,22 @@ body, html {
     align-items: center;
 }
 
-/* --- Panneau Droit (Vert) --- */
 .right-panel {
-    flex: 1; /* Prend le reste de la place (60%) */
+    flex: 1;
     background-color: #3a6919;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* --- Logo "Agora" --- */
 .brand-logo {
     color: white;
-    font-size: 140px; /* Très grande taille */
+    font-size: 140px;
     font-weight: 700;
     letter-spacing: -2px;
     font-family: Satoshi_light;
 }
 
-/* --- Conteneur du formulaire --- */
 .form-wrapper {
     width: 60%;
     max-width: 350px;
@@ -68,7 +81,6 @@ body, html {
     text-align: center;
 }
 
-/* --- Champs de saisie --- */
 .input-group {
     margin-bottom: 20px;
 }
@@ -91,15 +103,13 @@ body, html {
     outline: none;
 }
 
-/* Effet au clic sur l'input */
 .input-group input:focus {
     box-shadow: 0 0 0 2px rgba(58, 105, 25, 0.2);
 }
 
-/* --- Bouton Valider --- */
 .submit-group {
     display: flex;
-    justify-content: flex-end; /* Aligne le bouton à droite */
+    justify-content: flex-end;
     margin-top: 10px;
 }
 
@@ -114,15 +124,14 @@ body, html {
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 8px; /* Espace entre "Valider" et la flèche */
+    gap: 8px;
     transition: background-color 0.2s;
 }
 
 .btn-submit:hover {
-    background-color: #2e5414; /* Vert un peu plus foncé au survol */
+    background-color: #2e5414;
 }
 
-/* --- Message d'erreur et lien bas de page --- */
 .error-msg {
     color: #d93025;
     background-color: #fce8e6;
@@ -148,24 +157,4 @@ body, html {
 
 .register-link a:hover {
     text-decoration: underline;
-}
-
-/* --- Responsive (Pour les petits écrans / Mobiles) --- */
-@media (max-width: 768px) {
-    .split-container {
-        flex-direction: column-reverse; /* Met le logo en haut et le form en bas */
-    }
-
-    .left-panel, .right-panel {
-        flex: 1;
-        width: 100%;
-    }
-
-    .right-panel {
-        flex: 0 0 30%; /* Prend moins de place sur mobile */
-    }
-
-    .brand-logo {
-        font-size: 60px;
-    }
 }

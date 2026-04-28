@@ -1,10 +1,3 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 @font-face {
     font-family: 'Satoshi_black';
     src: url('Satoshi-Black.otf') format('opentype');
@@ -19,9 +12,26 @@
     font-style: normal;
 }
 
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #ffffff; /* Fond blanc */
+    background-color: #ffffff;
 }
 
 .main-container {
@@ -31,7 +41,6 @@ body {
     flex-direction: column;
 }
 
-/* --- Barre de navigation --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -105,24 +114,23 @@ body {
     color: #ffffff;
 }
 
-/* --- La Boîte Sombre du Formulaire --- */
 .content-area {
     padding: 40px;
     display: flex;
-    justify-content: center; /* Centre la boîte au milieu de la page */
+    justify-content: center;
     flex-grow: 1;
 }
 
 .ticket-layout {
     width: 100%;
-    max-width: 800px; /* Largeur de la boîte */
+    max-width: 800px;
     display: flex;
 }
 
 .form-container {
-    background-color: #383838; /* Le fond gris foncé exact de ta liste de tickets ! */
-    border: 3px solid #3b6e15; /* La bordure verte */
-    border-radius: 8px; /* Les coins arrondis */
+    background-color: #383838;
+    border: 3px solid #3b6e15;
+    border-radius: 8px;
     padding: 30px;
     width: 100%;
     display: flex;
@@ -144,7 +152,6 @@ body {
     color: white;
 }
 
-/* --- Éléments du formulaire --- */
 .create-form {
     display: flex;
     flex-direction: column;
@@ -184,18 +191,16 @@ input, select, textarea {
     transition: border-color 0.2s;
 }
 
-/* La bordure devient verte au focus */
 input:focus, textarea:focus, select:focus {
     border-color: #3b6e15;
 }
 
-/* --- Boutons d'action --- */
 .form-actions {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 20px;
-    margin-top: auto; /* Pousse les boutons tout en bas du bloc si l'écran est très grand */
+    margin-top: auto;
     border-top: 1px solid #555;
     padding-top: 25px;
 }
@@ -227,30 +232,29 @@ input:focus, textarea:focus, select:focus {
     background-color: #4d8f1c;
 }
 
-
 .popup-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7); /* Fond noir transparent derrière le pop-up */
+    background: rgba(0, 0, 0, 0.7);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000; /* S'assure que le pop-up est au-dessus de TOUT le reste */
+    z-index: 1000;
 }
 
 .popup-content {
     background-color: #383838;
-    border: 3px solid #dc3545; /* Bordure rouge erreur */
+    border: 3px solid #dc3545;
     border-radius: 8px;
     padding: 30px;
     text-align: center;
     color: white;
     max-width: 400px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    animation: popIn 0.3s ease-out; /* Petite animation d'apparition */
+    animation: popIn 0.3s ease-out;
 }
 
 .popup-content i {
@@ -284,20 +288,9 @@ input:focus, textarea:focus, select:focus {
 }
 
 .popup-content button:hover {
-    background-color: #c82333; /* Rouge plus foncé au survol */
+    background-color: #c82333;
 }
 
-/* Animation pour que le pop-up arrive en douceur */
-@keyframes popIn {
-    from {
-        opacity: 0;
-        transform: translateY(-20px) scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
 
 .EasyMDEContainer {
     width: 100%;
@@ -420,11 +413,10 @@ input:focus, textarea:focus, select:focus {
 
 .logo-container {
     display: flex;
-    align-items: center; /* Aligne le cercle et les textes verticalement au centre */
-    gap: 15px; /* L'écart entre le cercle blanc et le texte */
+    align-items: center;
+    gap: 15px;
 }
 
-/* --- LE CERCLE BLANC --- */
 .logo-circle {
     width: 55px;
     height: 55px;
@@ -433,22 +425,21 @@ input:focus, textarea:focus, select:focus {
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Petite ombre légère pour détacher le cercle */
-}
-
-/* --- LES TEXTES --- */
-.logo-text {
-    display: flex;
-    flex-direction: column; /* Place "AGORA" au-dessus de "Ticket solution" */
-    justify-content: center;
-    font-family: 'Satoshi_black', sans-serif; /* Ta police importée */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .logo-text {
     display: flex;
-    flex-direction: column; /* Place "AGORA" au-dessus de "Ticket solution" */
+    flex-direction: column;
     justify-content: center;
-    font-family: 'Satoshi_black', sans-serif; /* Ta police importée */
+    font-family: 'Satoshi_black', sans-serif;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: 'Satoshi_black', sans-serif;
 }
 
 .logo-text h1 {
@@ -456,8 +447,8 @@ input:focus, textarea:focus, select:focus {
     color: #ffffff;
     font-size: 2.2rem;
     font-weight: bold;
-    letter-spacing: 1px; /* Espacement subtil entre les lettres */
-    line-height: 0.9; /* Rapproche le titre du sous-titre */
+    letter-spacing: 1px;
+    line-height: 0.9;
 }
 
 .logo-text p {
@@ -469,5 +460,5 @@ input:focus, textarea:focus, select:focus {
 }
 
 .police_text {
-    font-family: 'Satoshi_light', sans-serif; /* Ta police importée */
+    font-family: 'Satoshi_light', sans-serif;
 }

@@ -133,7 +133,7 @@ $tutors = get_tutors();
                             <label><?= $lang['ticket_visibility'] ?></label>
                             <select name="visibility">
                                 <option value="1"><?= $lang['ticket_vis_public'] ?></option>
-                                <option value="0"><?= $lang['profile_avatar'] ?></option>
+                                <option value="0"><?= $lang['ticket_vis_private'] ?></option>
                             </select>
                         </div>
                         <div class="form-group">
